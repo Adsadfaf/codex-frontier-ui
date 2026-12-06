@@ -1,22 +1,20 @@
-# Codex · 前沿工控 v1.9.10
+# Codex Frontier UI (v1.9.10)
 
-Windows 版 Codex 桌面端（Microsoft Store / MSIX）终末地风纸墨工业 UI 主题。
+给 Windows 商店 / MSIX 版 Codex 桌面端做的工业纸墨风主题，支持浅色和深色模式。
 
-## 下载与安装
+## 安装
 
-1. 前往 [Releases (v1.9.10)](../../releases/tag/v1.9.10) 下载 `Codex-前沿工控-v1.9.10.zip` 或 `Frontier-Codex-Setup.exe`。
-2. 双击运行 `Frontier-Codex-Setup.exe` 确认安装（仅安装到当前用户 `%LOCALAPPDATA%\Frontier-Codex`，不修改 Codex 原程序文件）。
-3. 从系统托盘完全退出 Codex 后重新打开即可生效。
+1. 到 [Releases](../../releases/latest) 下载 `Frontier-Codex-Setup.exe`（或下载 `Codex-Frontier-v1.9.10.zip` 解压）。
+2. 双击 `Frontier-Codex-Setup.exe` 安装（安装目录在 `%LOCALAPPDATA%\Frontier-Codex`，不改 Codex 原文件）。
+3. 如果 Codex 正在运行，从系统托盘完全退出一次，再重新打开即可。
 
 ## 卸载
 
-完全退出 Codex，在 **Windows 设置 → 应用 → 已安装的应用** 卸载 **Codex · 前沿工控**，或运行：
+先完全退出 Codex，然后在 **Windows 设置 → 应用 → 已安装的应用** 里找到 **Codex · 前沿工控** 卸载即可。
 
-```powershell
-"$env:LOCALAPPDATA\Frontier-Codex\Frontier-Codex-1.9.10.exe" --uninstall
-```
+## 本地打包
 
-## 从源码构建
+Windows 自带 `.NET Framework 4.x` + Node.js 环境直接运行：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1
