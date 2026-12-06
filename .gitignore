@@ -1,0 +1,8 @@
+build/
+dist/
+*.zip
+*.exe
+*.mp4
+node_modules/
+.DS_Store
+Thumbs.db
