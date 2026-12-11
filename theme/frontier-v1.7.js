@@ -6,7 +6,7 @@ function applyFrontier() {
   style.id = 'frontier-codex-theme';
   style.textContent = FRONTIER_STYLES;
   root.append(style);
-  root.setAttribute('data-frontier', '1.9.10');
+  root.setAttribute('data-frontier', '1.9.11');
 
   const activeAttribute = 'data-app-action-sidebar-thread-active';
   const pageSelector = '[data-app-shell-main-surface]:not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *)';

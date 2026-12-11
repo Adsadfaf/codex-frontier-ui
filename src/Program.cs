@@ -14,10 +14,11 @@ namespace FrontierCodex
     internal static class Program
     {
         private const string ProductName = "Codex · 前沿工控";
-        private const string Version = "1.9.10";
+        private const string Version = "1.9.11";
         private const string TaskName = "Frontier-Codex-AutoRestore";
         private const string UninstallKey = @"HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Frontier-Codex";
-        private const string MutexName = @"Local\FrontierCodexWatcher_v1910";
+        private const string MutexName = @"Local\FrontierCodexWatcher_v1911";
+        private const string HostMutexName = @"Local\FrontierCodexHost_v1911";
 
         [STAThread]
         private static int Main(string[] args)
@@ -80,9 +81,9 @@ namespace FrontierCodex
         private static int RunSelfTest()
         {
             string script = LoadInjectScript();
-            if (!script.Contains("data-frontier") || !script.Contains("1.9.7") || !script.Contains("Frontier Saira"))
+            if (!script.Contains("data-frontier") || !script.Contains(Version) || !script.Contains("Frontier Saira"))
             {
-                Console.Error.WriteLine("SELF-TEST FAIL: missing expected v1.9.7 theme markers");
+                Console.Error.WriteLine("SELF-TEST FAIL: missing expected v" + Version + " theme markers");
                 return 1;
             }
             var info = QueryCodexPackage();
@@ -212,8 +213,8 @@ foreach ($item in $metadata.GetEnumerator()) {
             if (!quiet)
             {
                 string doneMsg = pkg.Running
-                    ? "安装完成。当前正在运行的 Codex 会话已保留；从系统托盘完全退出 Codex 后重新打开，v1.9.6 终末地精修主题将自动加载。"
-                    : "安装完成。直接点击原来的 Codex 图标打开，v1.9.6 终末地精修主题将在窗口显示前自动加载。";
+                    ? "安装完成。当前正在运行的 Codex 会话已保留；从系统托盘完全退出 Codex 后重新打开，v" + Version + " 终末地精修主题将自动加载。"
+                    : "安装完成。直接点击原来的 Codex 图标打开，v" + Version + " 终末地精修主题将在窗口显示前自动加载。";
                 MessageBoxW(IntPtr.Zero, doneMsg, ProductName, MB_OK | MB_ICONINFORMATION);
             }
             return 0;
@@ -233,7 +234,13 @@ foreach ($tn in @('Frontier Codex Theme', 'Frontier Codex Theme Ready', 'Frontie
   }
 }
 Get-CimInstance Win32_Process -Filter ""Name LIKE 'Frontier-Codex%.exe'"" |
-  Where-Object { $_.ProcessId -ne $selfPid -and $_.CommandLine -match '\s--watch(-in-package)?(\s|$)' } |
+  Where-Object { $_.ProcessId -ne $selfPid -and $_.CommandLine -match '\s--watch(\s|$)' } |
+  ForEach-Object {
+    Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
+    Wait-Process -Id $_.ProcessId -Timeout 5 -ErrorAction SilentlyContinue
+  }
+Get-CimInstance Win32_Process -Filter ""Name LIKE 'Frontier-Codex%.exe'"" |
+  Where-Object { $_.ProcessId -ne $selfPid -and $_.CommandLine -match '\s--watch-in-package(\s|$)' } |
   ForEach-Object {
     Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
     Wait-Process -Id $_.ProcessId -Timeout 5 -ErrorAction SilentlyContinue
@@ -266,7 +273,13 @@ foreach ($tn in @('Frontier Codex Theme', 'Frontier Codex Theme Ready', 'Frontie
   }
 }
 Get-CimInstance Win32_Process -Filter ""Name LIKE 'Frontier-Codex%.exe'"" |
-  Where-Object { $_.ProcessId -ne $selfPid -and $_.CommandLine -match '\s--watch(-in-package)?(\s|$)' } |
+  Where-Object { $_.ProcessId -ne $selfPid -and $_.CommandLine -match '\s--watch(\s|$)' } |
+  ForEach-Object {
+    Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
+    Wait-Process -Id $_.ProcessId -Timeout 5 -ErrorAction SilentlyContinue
+  }
+Get-CimInstance Win32_Process -Filter ""Name LIKE 'Frontier-Codex%.exe'"" |
+  Where-Object { $_.ProcessId -ne $selfPid -and $_.CommandLine -match '\s--watch-in-package(\s|$)' } |
   ForEach-Object {
     Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue
     Wait-Process -Id $_.ProcessId -Timeout 5 -ErrorAction SilentlyContinue
@@ -298,17 +311,74 @@ if (Test-Path -LiteralPath $key) { Remove-Item -LiteralPath $key -Force -ErrorAc
 
         private static int RunWatchHost()
         {
-            var pkg = QueryCodexPackage();
-            if (pkg == null) return 1;
-            string selfExe = Assembly.GetExecutingAssembly().Location;
-            string innerArgs = "--watch-in-package " + CmdQuote(pkg.Executable);
-            string ps = "Invoke-CommandInDesktopPackage -PackageFamilyName " + PsQuote(pkg.Family) +
-                        " -AppId " + PsQuote(pkg.AppID) +
-                        " -Command " + PsQuote(selfExe) +
-                        " -Args " + PsQuote(innerArgs) +
-                        " -PreventBreakaway";
-            RunPowerShell(ps);
-            return 0;
+            bool createdNew;
+            using (var hostMutex = new Mutex(true, HostMutexName, out createdNew))
+            {
+                if (!createdNew) return 0;
+
+                string selfExe = Assembly.GetExecutingAssembly().Location;
+                int myPid = Process.GetCurrentProcess().Id;
+                int mySession = Process.GetCurrentProcess().SessionId;
+                string activeCodexExe = null;
+
+                while (true)
+                {
+                    try
+                    {
+                        bool workerAlive = IsPackageWorkerAlive(selfExe, myPid, mySession);
+                        bool exeMissing = !string.IsNullOrEmpty(activeCodexExe) && !File.Exists(activeCodexExe);
+
+                        if (!workerAlive || exeMissing)
+                        {
+                            var pkg = QueryCodexPackage();
+                            if (pkg != null && !string.IsNullOrEmpty(pkg.Executable) && File.Exists(pkg.Executable))
+                            {
+                                string innerArgs = "--watch-in-package " + CmdQuote(pkg.Executable);
+                                string ps = "Invoke-CommandInDesktopPackage -PackageFamilyName " + PsQuote(pkg.Family) +
+                                            " -AppId " + PsQuote(pkg.AppID) +
+                                            " -Command " + PsQuote(selfExe) +
+                                            " -Args " + PsQuote(innerArgs) +
+                                            " -PreventBreakaway";
+                                RunPowerShell(ps);
+                                activeCodexExe = pkg.Executable;
+                                Thread.Sleep(2500);
+                                continue;
+                            }
+                        }
+                    }
+                    catch { }
+                    Thread.Sleep(3000);
+                }
+            }
+        }
+
+        private static bool IsPackageWorkerAlive(string selfExe, int myPid, int mySession)
+        {
+            string exeName = Path.GetFileNameWithoutExtension(selfExe);
+            string selfNorm = Path.GetFullPath(selfExe);
+            Process[] procs = Process.GetProcessesByName(exeName);
+            bool alive = false;
+            foreach (var p in procs)
+            {
+                try
+                {
+                    if (!alive && p.Id != myPid && p.SessionId == mySession)
+                    {
+                        string img = QueryProcessImagePath(p.Id);
+                        if (!string.IsNullOrEmpty(img) &&
+                            string.Equals(Path.GetFullPath(img), selfNorm, StringComparison.OrdinalIgnoreCase))
+                        {
+                            alive = true;
+                        }
+                    }
+                }
+                catch { }
+                finally
+                {
+                    p.Dispose();
+                }
+            }
+            return alive;
         }
 
         private static int RunWatchInPackage(string codexExe)
@@ -323,16 +393,24 @@ if (Test-Path -LiteralPath $key) { Remove-Item -LiteralPath $key -Force -ErrorAc
                 int mySession = Process.GetCurrentProcess().SessionId;
                 var managedPids = new HashSet<int>();
                 var ignoredPids = new HashSet<int>();
+                int tick = 0;
 
                 // 记录启动时已存在的 Codex，保住现有会话
-                foreach (int pid in FindRootCodexPids(codexExe, mySession))
+                foreach (int pid in FindRootCodexPids(codexExe, mySession, null))
                     ignoredPids.Add(pid);
 
                 while (true)
                 {
                     try
                     {
-                        var roots = FindRootCodexPids(codexExe, mySession);
+                        // 检测 MSIX 升级导致旧版可执行文件失效，主动退出让宿主监督器拉起新版守护
+                        if ((++tick % 20) == 0 && !File.Exists(codexExe))
+                            return 0;
+
+                        var knownPids = new HashSet<int>(ignoredPids);
+                        knownPids.UnionWith(managedPids);
+
+                        var roots = FindRootCodexPids(codexExe, mySession, knownPids);
                         var alive = new HashSet<int>(roots);
                         ignoredPids.RemoveWhere(p => !alive.Contains(p));
                         managedPids.RemoveWhere(p => !alive.Contains(p));
@@ -374,52 +452,97 @@ if (Test-Path -LiteralPath $key) { Remove-Item -LiteralPath $key -Force -ErrorAc
             return ok ? 0 : 1;
         }
 
-        private static List<int> FindRootCodexPids(string codexExe, int sessionId)
+        private static List<int> FindRootCodexPids(string codexExe, int sessionId, HashSet<int> knownPids)
         {
             var result = new List<int>();
             string targetNorm = Path.GetFullPath(codexExe);
             string exeName = Path.GetFileNameWithoutExtension(codexExe);
             Process[] procs = Process.GetProcessesByName(exeName);
-            var byPid = new Dictionary<int, Process>();
-            foreach (var p in procs) byPid[p.Id] = p;
+            if (procs.Length == 0) return result;
 
-            // 查询命令行，绝对跳过已带 --remote-debugging-pipe / --type= 的进程，防止任何重复接管或误杀子进程
-            var skipPids = new HashSet<int>();
+            var byPid = new HashSet<int>();
+            var candidates = new List<int>();
             try
             {
-                string ps = "Get-CimInstance Win32_Process -Filter \"Name = '" + Path.GetFileName(codexExe) + "'\" | ForEach-Object { \"$($_.ProcessId)|$($_.CommandLine)\" }";
-                string lines = RunPowerShell(ps);
-                foreach (string line in lines.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+                foreach (var p in procs)
                 {
-                    int sep = line.IndexOf('|');
-                    if (sep <= 0) continue;
-                    int id;
-                    if (!int.TryParse(line.Substring(0, sep), out id)) continue;
-                    string cmd = line.Substring(sep + 1);
-                    if (cmd.IndexOf("--remote-debugging-pipe", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        cmd.IndexOf("--remote-debugging-io-pipes", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                        cmd.IndexOf("--type=", StringComparison.OrdinalIgnoreCase) >= 0)
+                    try { byPid.Add(p.Id); } catch { }
+                }
+
+                foreach (var p in procs)
+                {
+                    try
                     {
-                        skipPids.Add(id);
+                        if (p.SessionId != sessionId) continue;
+                        string img = QueryProcessImagePath(p.Id);
+                        if (string.IsNullOrEmpty(img) || !string.Equals(Path.GetFullPath(img), targetNorm, StringComparison.OrdinalIgnoreCase))
+                            continue;
+                        int ppid = GetParentPid(p.Id);
+                        if (byPid.Contains(ppid)) continue;
+                        candidates.Add(p.Id);
+                    }
+                    catch { }
+                }
+            }
+            finally
+            {
+                foreach (var p in procs) p.Dispose();
+            }
+
+            if (candidates.Count == 0) return result;
+
+            // 仅当发现尚未登记的新根进程时，才查询命令行过滤已带 --remote-debugging-pipe / --type= 的进程
+            bool hasUnknown = false;
+            if (knownPids != null)
+            {
+                foreach (int pid in candidates)
+                {
+                    if (!knownPids.Contains(pid))
+                    {
+                        hasUnknown = true;
+                        break;
                     }
                 }
             }
-            catch { }
+            else
+            {
+                hasUnknown = true;
+            }
 
-            foreach (var p in procs)
+            var skipPids = new HashSet<int>();
+            if (hasUnknown)
             {
                 try
                 {
-                    if (p.SessionId != sessionId) continue;
-                    if (skipPids.Contains(p.Id)) continue;
-                    string img = QueryProcessImagePath(p.Id);
-                    if (string.IsNullOrEmpty(img) || !string.Equals(Path.GetFullPath(img), targetNorm, StringComparison.OrdinalIgnoreCase))
-                        continue;
-                    int ppid = GetParentPid(p.Id);
-                    if (byPid.ContainsKey(ppid)) continue;
-                    result.Add(p.Id);
+                    string ps = "Get-CimInstance Win32_Process -Filter \"Name = '" + Path.GetFileName(codexExe) + "'\" | ForEach-Object { \"$($_.ProcessId)|$($_.CommandLine)\" }";
+                    string lines = RunPowerShell(ps);
+                    foreach (string line in lines.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        int sep = line.IndexOf('|');
+                        if (sep <= 0) continue;
+                        int id;
+                        if (!int.TryParse(line.Substring(0, sep), out id)) continue;
+                        string cmd = line.Substring(sep + 1);
+                        if (cmd.IndexOf("--remote-debugging-pipe", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            cmd.IndexOf("--remote-debugging-io-pipes", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            cmd.IndexOf("--type=", StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            skipPids.Add(id);
+                        }
+                    }
                 }
                 catch { }
+            }
+
+            foreach (int pid in candidates)
+            {
+                if (knownPids != null && knownPids.Contains(pid))
+                {
+                    result.Add(pid);
+                    continue;
+                }
+                if (skipPids.Contains(pid)) continue;
+                result.Add(pid);
             }
             return result;
         }
