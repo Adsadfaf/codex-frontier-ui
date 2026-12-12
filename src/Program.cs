@@ -14,11 +14,11 @@ namespace FrontierCodex
     internal static class Program
     {
         private const string ProductName = "Codex · 前沿工控";
-        private const string Version = "2.5.0";
+        private const string Version = "2.5.1";
         private const string TaskName = "Frontier-Codex-AutoRestore";
         private const string UninstallKey = @"HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Frontier-Codex";
-        private const string MutexName = @"Local\FrontierCodexWatcher_v250";
-        private const string HostMutexName = @"Local\FrontierCodexHost_v250";
+        private const string MutexName = @"Local\FrontierCodexWatcher_v251";
+        private const string HostMutexName = @"Local\FrontierCodexHost_v251";
 
         [STAThread]
         private static int Main(string[] args)

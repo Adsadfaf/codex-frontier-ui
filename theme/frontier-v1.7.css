@@ -962,7 +962,7 @@
     linear-gradient(90deg, var(--frontier-rule), transparent 90%) left bottom / 100% 1px no-repeat;
 }
 
-/* 项目行：无黑框悬浮块面 + 柔和投影 + 顶边协议青->信号黄渐变锚条 */
+/* 项目行：无黑框悬浮块面 + 柔和投影 + 顶边纯信号黄锚条 */
 :root[data-frontier] [data-sidebar-navigation-root] [data-app-action-sidebar-project-row] {
   position: relative;
   min-height: 34px;
@@ -981,10 +981,10 @@
   left: 0;
   right: 0;
   height: 2.5px;
-  background: linear-gradient(90deg, var(--frontier-cyan) 0%, var(--frontier-yellow) 100%);
+  background: var(--frontier-yellow);
   transform: scaleX(0.22);
   transform-origin: left;
-  opacity: .8;
+  opacity: .85;
   pointer-events: none;
 }
 :root[data-frontier] [data-sidebar-navigation-root] [data-app-action-sidebar-project-row]:is(:hover, :focus-visible) {
