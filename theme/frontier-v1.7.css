@@ -1,13 +1,15 @@
 /* ==========================================================================
- * Codex · 前沿工控 v2.3.0 — 四号谷地哑光水泥基建版 (Valley IV Matte Industrial)
+ * Codex · 前沿工控 v2.4.0 — 四号谷地多材质精工耐看版 (Valley IV Multi-Material)
  * --------------------------------------------------------------------------
  * 升级要点：
- *   - 彻底去除背景彩色炫光与发光晕：还原四号谷地实拍般的哑光水泥、玄武岩灰与阳极氧化铝
- *     实体质感，仅保留克制的测绘地基格、等高线与微颗粒底纹
- *   - 四号谷地低饱和重工漆面色阶：工业警示黄 + 矿青氧化蓝 + 工程锈橙 + 荒野苔绿 + 哑光红，
- *     去赛博霓虹感，色彩层次丰富且久看不累眼
- *   - 无黑框实体阴影与待机前哨标：坚持无黑描边，靠哑光灰白/深岩明度差与实体物理投影分层，
- *     空白待机页左下角切换为 VALLEY-IV // OUTPOST 四号谷地前哨坐标
+ *   - 告别单一材质平铺，建立 5 种真实物理工业材质对照：
+ *       1) 主画布 = 干浇哑光混凝土/玄武岩（零炫光、最耐看）
+ *       2) 左右侧栏 & 顶栏 = 阳极氧化微拉丝铝机壳（细微水平拉丝质感与主区拉开材质差）
+ *       3) 输入框 & 消息卡 = 温润哑光陶瓷触控板（舒适交互重心）
+ *       4) 代码块 / 终端 / 滑块与表单槽 = 机械下沉铸铁凹槽（真实内阴影负纵深）
+ *       5) 弹窗 / 菜单 / 审批浮卡 = 光学蚀刻磨砂玻璃（通透浮层边缘线）
+ *   - 实体 PBT 键帽微压手感：主次按钮、底栏触发键、滑块推子加入底部微厚倒角边，按下真实下沉
+ *   - 长阅读 Markdown 精修：补齐行内代码蚀刻芯片、矿青引文块、工程规格表格与刻度分割线
  * ========================================================================== */
 
 /* __SAIRA_FONT_FACE__ */
@@ -62,13 +64,17 @@
   --frontier-tooltip-bg: #252927;
   --frontier-tooltip-fg: #eceee9;
   --frontier-contour-opacity: .07;
-  /* 物理哑光实体阴影（去彩色炫光晕，保留干净倒角微光与 Z 轴厚重感） */
-  --frontier-shadow-btn: 0 2px 8px rgb(0 0 0 / .30), inset 0 1px 0 rgb(255 255 255 / .08);
-  --frontier-shadow-btn-hover: 0 5px 16px rgb(0 0 0 / .42), inset 0 1px 0 rgb(255 255 255 / .14);
+  /* 五层实体工业材质令牌（深色：玄武岩 / 阳极拉丝铝 / 哑光陶瓷 / 铸铁凹槽 / 蚀刻玻璃） */
+  --frontier-metal-grain: repeating-linear-gradient(0deg, transparent 0 2px, rgb(255 255 255 / .016) 2px 3px);
+  --frontier-code-chip: #151817;
+  --frontier-shadow-btn: 0 2px 8px rgb(0 0 0 / .30), inset 0 1px 0 rgb(255 255 255 / .10), inset 0 -2px 0 rgb(0 0 0 / .26);
+  --frontier-shadow-btn-hover: 0 5px 16px rgb(0 0 0 / .42), inset 0 1px 0 rgb(255 255 255 / .16), inset 0 -2px 0 rgb(0 0 0 / .28);
+  --frontier-shadow-btn-active: 0 1px 3px rgb(0 0 0 / .34), inset 0 1px 2px rgb(0 0 0 / .36);
   --frontier-shadow-card: 0 6px 22px rgb(0 0 0 / .34), inset 0 1px 0 rgb(255 255 255 / .07);
-  --frontier-shadow-modal: 0 22px 54px rgb(0 0 0 / .62), inset 0 1px 0 rgb(255 255 255 / .10);
-  --frontier-shadow-yellow: 0 3px 12px rgb(0 0 0 / .34), inset 0 1px 0 rgb(255 255 255 / .36);
-  --frontier-shadow-well: inset 0 1px 3px rgb(0 0 0 / .38);
+  --frontier-shadow-modal: 0 24px 58px rgb(0 0 0 / .64), inset 0 0 0 1px rgb(236 238 233 / .10), inset 0 1px 0 rgb(255 255 255 / .16);
+  --frontier-shadow-yellow: 0 3px 12px rgb(0 0 0 / .34), inset 0 1px 0 rgb(255 255 255 / .40), inset 0 -2px 0 rgb(0 0 0 / .22);
+  --frontier-shadow-well: inset 0 2px 5px rgb(0 0 0 / .42), inset 0 0 0 1px rgb(236 238 233 / .05);
+  --frontier-recess-shadow: inset 0 2px 7px rgb(0 0 0 / .36), inset 0 0 0 1px rgb(236 238 233 / .06);
   --frontier-ambient: none;
   --frontier-font-ui: 'Frontier Saira', 'Saira', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
   --frontier-font-text: 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
@@ -79,7 +85,7 @@
   --frontier-expo-out: cubic-bezier(.16, 1, .3, 1);
   --frontier-expo-in: cubic-bezier(.7, 0, .2, 1);
   --frontier-ease: cubic-bezier(.2, .7, .1, 1);
-  --frontier-glass-surface: rgb(32 35 34 / .94);
+  --frontier-glass-surface: rgb(28 31 30 / .88);
   --frontier-glass-tooltip: var(--frontier-tooltip-bg);
   --frontier-noise-opacity: .028;
   --frontier-noise-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
@@ -297,16 +303,20 @@
   --frontier-code-bg: #e0e3dd;
   --frontier-tooltip-bg: #242725;
   --frontier-tooltip-fg: #f4f5f2;
-  --frontier-glass-surface: rgb(245 246 243 / .95);
+  --frontier-metal-grain: repeating-linear-gradient(0deg, transparent 0 2px, rgb(28 32 29 / .015) 2px 3px);
+  --frontier-code-chip: #dce0d9;
+  --frontier-glass-surface: rgb(244 246 242 / .89);
   --frontier-glass-tooltip: var(--frontier-tooltip-bg);
   --frontier-contour-opacity: .068;
   --frontier-noise-opacity: .024;
-  --frontier-shadow-btn: 0 1px 2px rgb(20 24 21 / .07), 0 3px 9px rgb(20 24 21 / .055), inset 0 1px 0 rgb(255 255 255 / .72);
-  --frontier-shadow-btn-hover: 0 2px 4px rgb(20 24 21 / .09), 0 6px 16px rgb(20 24 21 / .09), inset 0 1px 0 rgb(255 255 255 / .85);
-  --frontier-shadow-card: 0 1px 2px rgb(20 24 21 / .05), 0 8px 22px rgb(20 24 21 / .06), inset 0 1px 0 rgb(255 255 255 / .78);
-  --frontier-shadow-modal: 0 22px 54px rgb(20 24 21 / .17), 0 2px 6px rgb(20 24 21 / .06), inset 0 1px 0 rgb(255 255 255 / .85);
-  --frontier-shadow-yellow: 0 2px 8px rgb(20 24 21 / .13), inset 0 1px 0 rgb(255 255 255 / .46);
-  --frontier-shadow-well: inset 0 1px 2px rgb(20 24 21 / .11);
+  --frontier-shadow-btn: 0 1px 2px rgb(20 24 21 / .07), 0 3px 9px rgb(20 24 21 / .055), inset 0 1px 0 rgb(255 255 255 / .78), inset 0 -1.5px 0 rgb(20 24 21 / .11);
+  --frontier-shadow-btn-hover: 0 2px 4px rgb(20 24 21 / .09), 0 6px 16px rgb(20 24 21 / .09), inset 0 1px 0 rgb(255 255 255 / .88), inset 0 -1.5px 0 rgb(20 24 21 / .13);
+  --frontier-shadow-btn-active: 0 1px 2px rgb(20 24 21 / .08), inset 0 1px 2px rgb(20 24 21 / .14);
+  --frontier-shadow-card: 0 1px 2px rgb(20 24 21 / .05), 0 8px 22px rgb(20 24 21 / .06), inset 0 1px 0 rgb(255 255 255 / .82);
+  --frontier-shadow-modal: 0 22px 54px rgb(20 24 21 / .18), inset 0 0 0 1px rgb(255 255 255 / .72), 0 2px 6px rgb(20 24 21 / .06);
+  --frontier-shadow-yellow: 0 2px 8px rgb(20 24 21 / .14), inset 0 1px 0 rgb(255 255 255 / .48), inset 0 -1.5px 0 rgb(20 24 21 / .18);
+  --frontier-shadow-well: inset 0 2px 4px rgb(20 24 21 / .12), inset 0 0 0 1px rgb(28 32 29 / .06);
+  --frontier-recess-shadow: inset 0 2px 5px rgb(20 24 21 / .09), inset 0 0 0 1px rgb(28 32 29 / .08);
   --frontier-ambient: none;
 
   /* 浅色下强调色不可作文字/线条（1.1:1 不可见）：统一走深炭墨色 */
@@ -379,6 +389,7 @@
 
 :root[data-frontier] [data-window-titlebar] {
   background-color: #161817;
+  background-image: repeating-linear-gradient(0deg, transparent 0 2px, rgb(255 255 255 / .018) 2px 3px);
   border-bottom: 1px solid rgb(236 238 233 / .075);
   color: #eceee9;
   font-family: var(--frontier-font-ui);
@@ -864,11 +875,12 @@
   will-change: transform, opacity;
 }
 
-/* 左侧栏及 26.1209 浮动左面板统一磨砂无黑框材质 */
+/* 左侧栏：阳极氧化微拉丝铝机壳质感（与主对话区干水泥画布形成真实材质对照） */
 :root[data-frontier] :is([data-sidebar-navigation-root], [data-app-shell-page-sidebar], [data-app-shell-feature-navigation], [data-app-shell-floating-left-panel]) {
   position: relative;
   isolation: isolate;
   background-color: var(--frontier-rail);
+  background-image: var(--frontier-metal-grain);
   border-right: 1px solid var(--frontier-rule);
   font-variant-numeric: tabular-nums;
 }
@@ -876,8 +888,9 @@
   border-right: none;
   border-radius: 3px;
   background-color: var(--frontier-glass-surface);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  background-image: none;
+  -webkit-backdrop-filter: blur(18px) saturate(116%);
+  backdrop-filter: blur(18px) saturate(116%);
   box-shadow: var(--frontier-shadow-modal);
 }
 
@@ -1180,17 +1193,19 @@
   color: inherit;
 }
 
-/* ==================== 右侧工作区与页签（零尺寸变动彻底治好标签页乱跳 + 选中底边机械伸开） ==================== */
+/* ==================== 右侧工作区（阳极拉丝铝机壳）与页签 ==================== */
 :root[data-frontier] [data-app-shell-trailing-sidebar] {
   position: relative;
   isolation: isolate;
   background-color: var(--frontier-side);
+  background-image: var(--frontier-metal-grain);
   border-left: 1px solid var(--frontier-rule);
 }
 
 :root[data-frontier] [data-codex-xterm] {
   border-radius: 2px;
   background-color: var(--frontier-code-bg);
+  box-shadow: var(--frontier-recess-shadow);
 }
 
 /* 关键防乱跳：不改变 [role="tab"] 的 padding / font-stretch / font-weight 宽度，避免与 Codex tab-strip-controller 宽测算冲突 */
@@ -1573,7 +1588,8 @@
   [data-composer-trailing-controls] button[aria-haspopup],
   [data-composer-model-picker] button
 ):active {
-  transform: scale(0.975);
+  transform: translateY(1px);
+  box-shadow: var(--frontier-shadow-btn-active) !important;
 }
 :root[data-frontier] [data-codex-composer-root] :is(
   [class*="ModelPickerTriggerModelLabel-"],
@@ -1623,7 +1639,8 @@
   color: var(--frontier-ink) !important;
 }
 :root[data-frontier] [data-codex-composer-root] button[data-composer-navigation-target="permissions"]:active {
-  transform: scale(0.975);
+  transform: translateY(1px);
+  box-shadow: var(--frontier-shadow-btn-active) !important;
 }
 
 /* 输入框底栏“完全访问”权限告警态：终末地工程琥珀橙（左 3.5px 琥珀橙锚条 + 暖琥珀微透底板，与主按钮酸黄清晰分层） */
@@ -1990,6 +2007,7 @@
   color: var(--frontier-mark);
 }
 
+/* 机械下沉铸铁代码块（负 Z 纵深内阴影 + 协议青顶标 + 右下角微斜纹） */
 :root[data-frontier] :is(pre, [data-composer-code-block], .bg-token-text-code-block-background) {
   border-radius: 3px;
   border: none;
@@ -1997,7 +2015,7 @@
     linear-gradient(90deg, var(--frontier-cyan) 0 42px, var(--frontier-rule) 42px 100%) left top / 100% 2px no-repeat,
     var(--frontier-hatch-soft) right 8px bottom 6px / 26px 7px no-repeat,
     var(--frontier-code-bg);
-  box-shadow: inset 0 0 0 1px var(--frontier-rule);
+  box-shadow: var(--frontier-recess-shadow);
   font-family: var(--frontier-font-mono);
 }
 :root[data-frontier] :is(pre, [data-composer-code-block], .bg-token-text-code-block-background):hover {
@@ -2005,6 +2023,56 @@
     linear-gradient(90deg, var(--frontier-cyan) 0 88px, var(--frontier-rule-strong) 88px 100%) left top / 100% 2px no-repeat,
     var(--frontier-hatch) right 8px bottom 6px / 26px 7px no-repeat,
     var(--frontier-code-bg);
+}
+
+/* 长阅读 Markdown 精修：行内代码蚀刻芯片 / 矿青工勘引文 / 工程规格表格 / 刻度分割线 */
+:root[data-frontier] [data-app-shell-main-surface] :not(pre) > code {
+  border-radius: 2px;
+  padding: 1px 5px;
+  background-color: var(--frontier-code-chip);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / .10), inset 0 0 0 1px var(--frontier-rule);
+  font-family: var(--frontier-font-mono);
+  font-size: 0.88em;
+}
+:root[data-frontier] [data-app-shell-main-surface] blockquote {
+  border-inline-start: 2.5px solid var(--frontier-cyan);
+  border-radius: 0 2px 2px 0;
+  background: color-mix(in srgb, var(--frontier-cyan) 5.5%, var(--frontier-raised));
+  padding: 8px 14px;
+  margin-block: 10px;
+  color: var(--frontier-muted);
+}
+:root[data-frontier] [data-app-shell-main-surface] table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--frontier-raised);
+  box-shadow: var(--frontier-shadow-card);
+}
+:root[data-frontier] [data-app-shell-main-surface] thead th {
+  background: var(--frontier-rail);
+  background-image: var(--frontier-metal-grain);
+  color: var(--frontier-ink);
+  font-family: var(--frontier-font-ui);
+  font-weight: 700;
+  letter-spacing: .04em;
+  border-bottom: 1px solid var(--frontier-rule-strong);
+}
+:root[data-frontier] [data-app-shell-main-surface] tbody td {
+  border-bottom: 1px solid var(--frontier-rule);
+}
+:root[data-frontier] [data-app-shell-main-surface] tbody tr:last-child td {
+  border-bottom: none;
+}
+:root[data-frontier] [data-app-shell-main-surface] tbody tr:hover td {
+  background: color-mix(in srgb, var(--frontier-hover) 55%, transparent);
+}
+:root[data-frontier] [data-app-shell-main-surface] hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, var(--frontier-cyan) 0 28px, var(--frontier-rule) 28px 100%);
+  margin-block: 16px;
 }
 
 /* ==================== 设置页与表单控件（无黑框下沉底槽 + 浮起实心滑块） ==================== */
@@ -2069,12 +2137,14 @@
   background-color: var(--frontier-hover);
   box-shadow: var(--frontier-shadow-btn-hover);
 }
+/* 实体 PBT 键帽按压下陷：移除底部厚边 + 1px 真实按键行程 */
 :root[data-frontier] :is(
   button[data-variant="outline"],
   button[data-variant="secondary"],
   button[data-variant="soft"]
 ):not([role="tab"], [data-composer-navigation-target], .bg-composer-primary, .bg-button-primary):not(:disabled, [aria-disabled="true"]):active {
-  transform: scale(0.975);
+  transform: translateY(1px);
+  box-shadow: var(--frontier-shadow-btn-active);
 }
 
 /* 危险/删除按钮：无黑框柔和警示红块 + 左 3px 红锚条 + 悬停充能警示红 */
@@ -2142,8 +2212,8 @@
     linear-gradient(90deg, var(--frontier-tri-a) 0 6px, var(--frontier-tri-b) 6px 12px, var(--frontier-tri-c) 12px 18px, transparent 18px 21px, var(--frontier-yellow) 21px 92px, transparent 92px) left top / 100% 3px no-repeat,
     var(--frontier-hatch-soft) right top / 52px 12px no-repeat,
     var(--frontier-glass-surface);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px) saturate(118%);
+  backdrop-filter: blur(18px) saturate(118%);
   box-shadow: var(--frontier-shadow-modal) !important;
 }
 
@@ -2160,8 +2230,8 @@
   background:
     linear-gradient(90deg, var(--frontier-tri-a) 0 5px, var(--frontier-tri-b) 5px 10px, var(--frontier-tri-c) 10px 15px, transparent 15px 18px, var(--frontier-yellow) 18px 64px, transparent 64px) left top / 100% 2.5px no-repeat,
     var(--frontier-glass-surface);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px) saturate(118%);
+  backdrop-filter: blur(16px) saturate(118%);
   box-shadow: var(--frontier-shadow-modal) !important;
 }
 
