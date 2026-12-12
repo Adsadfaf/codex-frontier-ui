@@ -1,52 +1,75 @@
 /* ==========================================================================
- * Codex · 前沿工控 v1.9.6 — 终末地实机手感精修版 (底栏控件统一 + 双向进出动效补全)
+ * Codex · 前沿工控 v2.3.0 — 四号谷地哑光水泥基建版 (Valley IV Matte Industrial)
  * --------------------------------------------------------------------------
  * 升级要点：
- *   - 动效物理：全面切换终末地实机高速急停曲线 (--frontier-expo-out / expo-in)，
- *     收紧高频交互时长 (100–210ms)，引入克制两拍通电闪断 (frontier-ignite)
- *   - 运转态：顶栏分段 LED 扫描、RUNNING 3格离散像素脉冲、斜纹传送带行进、思考轨道流光
- *   - 组件交互：纯 GPU 按钮擦黄 + 四角光学定位准星 + 硬边矩形外扩脉冲、无 transform 冲突的
- *     光闸分层弹窗、零回流菜单项级联展开、三段式横幅 Toast + 倒计时细线
- *   - 材质纵深：浮层磨砂玻璃 + 2.5% 工业微噪点 + 真正边缘淡出的测绘格/+锚点 + 滚动轻视差
- *   - 全程纯视觉零音效，完整保留 prefers-reduced-motion 与应用内减少动效兼容
+ *   - 彻底去除背景彩色炫光与发光晕：还原四号谷地实拍般的哑光水泥、玄武岩灰与阳极氧化铝
+ *     实体质感，仅保留克制的测绘地基格、等高线与微颗粒底纹
+ *   - 四号谷地低饱和重工漆面色阶：工业警示黄 + 矿青氧化蓝 + 工程锈橙 + 荒野苔绿 + 哑光红，
+ *     去赛博霓虹感，色彩层次丰富且久看不累眼
+ *   - 无黑框实体阴影与待机前哨标：坚持无黑描边，靠哑光灰白/深岩明度差与实体物理投影分层，
+ *     空白待机页左下角切换为 VALLEY-IV // OUTPOST 四号谷地前哨坐标
  * ========================================================================== */
 
 /* __SAIRA_FONT_FACE__ */
 
 :root[data-frontier] {
-  /* 核心令牌：深色中性炭黑灰阶（去除冷蓝偏色，对齐 endfield-ui 深色主题） */
-  --frontier-rail: #141414;
-  --frontier-base: #191919;
-  --frontier-side: #161616;
-  --frontier-raised: #222222;
-  --frontier-composer: #222222;
-  --frontier-elevated: #2a2a2a;
-  --frontier-hover: #2e2e2e;
-  --frontier-project: #1f1f1f;
-  --frontier-slot-bg: #323232;
-  --frontier-slot-fg: #ededed;
-  --frontier-rule: #353535;
-  --frontier-rule-strong: #525252;
-  --frontier-ink: #ededed;
-  --frontier-muted: #a3a3a3;
-  --frontier-dim: #737373;
-  --frontier-yellow: #fffa00;
-  --frontier-mark: #161616;
+  /* 核心令牌：四号谷地深色玄武岩哑光体系（去除赛博冷蓝与炫光，实拍级重工质感） */
+  --frontier-rail: #141615;
+  --frontier-base: #1a1c1b;
+  --frontier-side: #161817;
+  --frontier-raised: #232625;
+  --frontier-composer: #252827;
+  --frontier-elevated: #2c302e;
+  --frontier-hover: #353a37;
+  --frontier-project: #222524;
+  --frontier-well: #121413;
+  --frontier-slot-bg: #2f3432;
+  --frontier-slot-fg: #eceee9;
+  --frontier-rule: rgb(236 238 233 / .08);
+  --frontier-rule-strong: rgb(236 238 233 / .15);
+  --frontier-ink: #eceee9;
+  --frontier-muted: #9fa6a0;
+  --frontier-dim: #6f7670;
+  --frontier-yellow: #f5e614;
+  --frontier-yellow-hi: #faef48;
+  --frontier-yellow-press: #d6c80c;
+  --frontier-cyan: #4bb8b0;
+  --frontier-cyan-soft: rgb(75 184 176 / .14);
+  --frontier-amber: #e8923a;
+  --frontier-amber-soft: rgb(232 146 58 / .15);
+  --frontier-green: #46c48a;
+  --frontier-green-soft: rgb(70 196 138 / .14);
+  --frontier-tri-a: #e03e8c;
+  --frontier-tri-b: var(--frontier-yellow);
+  --frontier-tri-c: #2cc78e;
+  --frontier-charge-lead: #f2f4f0;
+  --frontier-charge-tail: rgb(242 244 240 / .72);
+  --frontier-focus-ring: rgb(242 244 240 / .46);
+  --frontier-mark: #171918;
   --frontier-trace: var(--frontier-yellow);
-  --frontier-danger: #ff8a7a;
-  --frontier-selection: rgb(255 250 0 / .22);
-  --frontier-hatch: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(237 237 237 / .18) 5px 6.5px);
-  --frontier-hatch-soft: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(237 237 237 / .10) 5px 6.5px);
-  --frontier-grid-line: rgb(237 237 237 / .042);
-  --frontier-btn-bg: #ededed;
+  --frontier-danger: #e86254;
+  --frontier-selection: rgb(245 230 20 / .22);
+  --frontier-hatch: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(236 238 233 / .085) 5px 6.5px);
+  --frontier-hatch-soft: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(236 238 233 / .045) 5px 6.5px);
+  --frontier-hatch-on-yellow: repeating-linear-gradient(-45deg, rgb(20 22 20 / .065) 0 1px, transparent 1px 6px);
+  --frontier-grid-line: rgb(236 238 233 / .03);
+  --frontier-btn-bg: #eceee9;
   --frontier-btn-bg-hover: var(--frontier-yellow);
-  --frontier-btn-bg-active: #e5e000;
-  --frontier-btn-fg: #161616;
-  --frontier-chip-bg: #2e2e2e;
-  --frontier-code-bg: #141414;
-  --frontier-tooltip-bg: #ededed;
-  --frontier-tooltip-fg: #161616;
-  --frontier-contour-opacity: .10;
+  --frontier-btn-bg-active: var(--frontier-yellow-press);
+  --frontier-btn-fg: #171918;
+  --frontier-chip-bg: rgb(236 238 233 / .08);
+  --frontier-code-bg: #151716;
+  --frontier-tooltip-bg: #252927;
+  --frontier-tooltip-fg: #eceee9;
+  --frontier-contour-opacity: .07;
+  /* 物理哑光实体阴影（去彩色炫光晕，保留干净倒角微光与 Z 轴厚重感） */
+  --frontier-shadow-btn: 0 2px 8px rgb(0 0 0 / .30), inset 0 1px 0 rgb(255 255 255 / .08);
+  --frontier-shadow-btn-hover: 0 5px 16px rgb(0 0 0 / .42), inset 0 1px 0 rgb(255 255 255 / .14);
+  --frontier-shadow-card: 0 6px 22px rgb(0 0 0 / .34), inset 0 1px 0 rgb(255 255 255 / .07);
+  --frontier-shadow-modal: 0 22px 54px rgb(0 0 0 / .62), inset 0 1px 0 rgb(255 255 255 / .10);
+  --frontier-shadow-yellow: 0 3px 12px rgb(0 0 0 / .34), inset 0 1px 0 rgb(255 255 255 / .36);
+  --frontier-shadow-well: inset 0 1px 3px rgb(0 0 0 / .38);
+  --frontier-ambient: none;
   --frontier-font-ui: 'Frontier Saira', 'Saira', 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
   --frontier-font-text: 'Microsoft YaHei UI', 'PingFang SC', 'Noto Sans SC', sans-serif;
   --frontier-font-mono: 'Cascadia Code', 'JetBrains Mono', Consolas, ui-monospace, monospace;
@@ -56,11 +79,11 @@
   --frontier-expo-out: cubic-bezier(.16, 1, .3, 1);
   --frontier-expo-in: cubic-bezier(.7, 0, .2, 1);
   --frontier-ease: cubic-bezier(.2, .7, .1, 1);
-  --frontier-glass-surface: color-mix(in srgb, var(--frontier-raised) 90%, transparent);
-  --frontier-glass-tooltip: color-mix(in srgb, var(--frontier-tooltip-bg) 93%, transparent);
-  --frontier-noise-opacity: .03;
+  --frontier-glass-surface: rgb(32 35 34 / .94);
+  --frontier-glass-tooltip: var(--frontier-tooltip-bg);
+  --frontier-noise-opacity: .028;
   --frontier-noise-url: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='128' height='128'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='128' height='128' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-  --frontier-grid-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M40 0H0V40' fill='none' stroke='%23000' stroke-opacity='.095' stroke-width='1'/%3E%3Cpath d='M0 3.5V0h3.5M0 36.5V40M36.5 0H40' fill='none' stroke='%23000' stroke-opacity='.24' stroke-width='1'/%3E%3C/svg%3E");
+  --frontier-grid-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%23000' stroke-opacity='.065' stroke-width='1'/%3E%3C/svg%3E");
 
   /* 原创终末地工业几何图标 SVG Mask（16×16 网格 · 直角折线 · 45°切角） */
   --ico-folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23000' d='M1 2h5.2l1.6 2H15v2.2h-1.6V5.5H7.1L5.5 3.5H2.5v8.2l1.7-4.5H15l-2.1 6.8H1V2zm3.2 6.7-1.1 3.8h8.7l1.2-3.8H4.2z'/%3E%3C/svg%3E");
@@ -89,17 +112,48 @@
   --app-color-background-elevated-tertiary-opaque: var(--frontier-hover);
   --app-color-background-application-menu: var(--frontier-raised);
   --app-color-background-tooltip-classic: var(--frontier-tooltip-bg);
-  --app-color-border-tooltip-classic: var(--frontier-rule-strong);
+  --app-color-border-tooltip-classic: transparent;
   --app-color-text-tooltip-classic: var(--frontier-tooltip-fg);
   --app-color-border: var(--frontier-rule);
   --app-color-border-light: var(--frontier-rule);
   --app-color-border-heavy: var(--frontier-rule-strong);
-  --app-color-border-focus: var(--frontier-trace);
-  --color-ring: var(--frontier-trace);
-  --color-ring-accent: var(--frontier-trace);
-  --focus-outline-color: var(--frontier-trace);
-  --color-token-focus-border: var(--frontier-trace);
+  --app-color-border-focus: color-mix(in srgb, var(--frontier-yellow) 78%, transparent);
+  --color-ring: color-mix(in srgb, var(--frontier-yellow) 78%, transparent);
+  --color-ring-accent: var(--frontier-yellow);
+  --focus-outline-color: color-mix(in srgb, var(--frontier-yellow) 78%, transparent);
+  --color-token-focus-border: color-mix(in srgb, var(--frontier-yellow) 78%, transparent);
   --app-color-border-application-menu-separator: var(--frontier-rule);
+  /* 补齐 Codex 26.1209 新增 --color-surface-* / --color-border-* / --color-background-* 体系，杜绝原生样式漏出 */
+  --color-surface: var(--frontier-base);
+  --color-surface-canvas: var(--frontier-base);
+  --color-surface-card: var(--frontier-raised);
+  --color-surface-default: var(--frontier-base);
+  --color-surface-elevated: var(--frontier-raised);
+  --color-surface-elevated-secondary: var(--frontier-elevated);
+  --color-surface-primary: var(--frontier-base);
+  --color-surface-secondary: var(--frontier-rail);
+  --color-surface-tertiary: var(--frontier-elevated);
+  --color-background-surface: var(--frontier-base);
+  --color-background-tertiary: var(--frontier-elevated);
+  --color-background-user-message: var(--frontier-raised);
+  --color-background-user-message-compact: var(--frontier-raised);
+  --color-background-tooltip: var(--frontier-tooltip-bg);
+  --color-background-tooltip-classic: var(--frontier-tooltip-bg);
+  --color-background-segmented-form-track: var(--frontier-well);
+  --color-background-segmented-selected: var(--frontier-raised);
+  --color-background-segmented-selected-hover: var(--frontier-hover);
+  --color-border: var(--frontier-rule);
+  --color-border-default: var(--frontier-rule);
+  --color-border-light: var(--frontier-rule);
+  --color-border-subtle: var(--frontier-rule);
+  --color-border-primary: var(--frontier-rule);
+  --color-border-secondary: var(--frontier-rule);
+  --color-border-strong: var(--frontier-rule-strong);
+  --color-border-heavy: var(--frontier-rule-strong);
+  --color-border-overlay: var(--frontier-rule);
+  --color-border-button-outline: transparent;
+  --color-border-tooltip: transparent;
+  --color-border-tooltip-classic: transparent;
   --app-color-text-primary: var(--frontier-ink);
   /* 关键：--app-color-text-primary-solid 是实心主按钮/反色胶囊上的“反色文字”（深色墨字、浅色白字），绝不能设为 --frontier-ink！ */
   --app-color-text-primary-solid: var(--frontier-btn-fg);
@@ -157,90 +211,121 @@
   --color-usage-reserve: var(--frontier-yellow);
   --color-usage-reserve-track: var(--frontier-rule-strong);
 
-  /* 全局归零圆角（含 --radius-unread-badge 彻底归零） */
-  --radius-2xs: 0px;
-  --radius-2xs-base: 0px;
-  --radius-xs: 0px;
-  --radius-xs-base: 0px;
-  --radius-sm: 0px;
-  --radius-sm-base: 0px;
-  --radius-small: 0px;
-  --radius-md: 0px;
-  --radius-md-base: 0px;
-  --radius-medium: 0px;
-  --radius-lg: 0px;
-  --radius-lg-base: 0px;
-  --radius-large: 0px;
-  --radius-xl: 0px;
-  --radius-xl-base: 0px;
-  --radius-2xl: 0px;
-  --radius-2xl-base: 0px;
-  --radius-3xl: 0px;
-  --radius-3xl-base: 0px;
-  --radius-4xl: 0px;
-  --radius-4xl-base: 0px;
-  --radius-full: 0px;
-  --radius-circle: 0px;
-  --radius-button-action: 0px;
-  --radius-button-toolbar: 0px;
-  --radius-form-dialog: 0px;
-  --radius-suggestion-menu: 0px;
-  --radius-token-composer-single-line: 0px;
-  --radius-token-row: 0px;
-  --radius-unread-badge: 0px;
+  /* 精工微倒角圆角体系（2px–3px 干净利落，绝不走软萌大胶囊，也不生硬锯齿） */
+  --radius-2xs: 1px;
+  --radius-2xs-base: 1px;
+  --radius-xs: 2px;
+  --radius-xs-base: 2px;
+  --radius-sm: 2px;
+  --radius-sm-base: 2px;
+  --radius-small: 2px;
+  --radius-md: 2px;
+  --radius-md-base: 2px;
+  --radius-medium: 2px;
+  --radius-lg: 3px;
+  --radius-lg-base: 3px;
+  --radius-large: 3px;
+  --radius-xl: 3px;
+  --radius-xl-base: 3px;
+  --radius-2xl: 3px;
+  --radius-2xl-base: 3px;
+  --radius-3xl: 3px;
+  --radius-3xl-base: 3px;
+  --radius-4xl: 3px;
+  --radius-4xl-base: 3px;
+  --radius-full: 2px;
+  --radius-circle: 2px;
+  --radius-button-action: 2px;
+  --radius-button-toolbar: 2px;
+  --radius-form-dialog: 3px;
+  --radius-suggestion-menu: 3px;
+  --radius-token-composer-single-line: 3px;
+  --radius-token-row: 2px;
+  --radius-unread-badge: 2px;
+  --control-radius-sm: 2px;
+  --control-radius-md: 2px;
+  --control-radius-lg: 3px;
+  --control-radius-xl: 3px;
 }
 
 :root[data-frontier][data-theme="light"] {
-  /* 浅色标准纸墨：纸 #F2F2EF / 板 #FFFFFF / 墨 #161616 */
-  --frontier-rail: #e9e9e5;
-  --frontier-base: #f2f2ef;
-  --frontier-side: #ecece8;
-  --frontier-raised: #ffffff;
-  --frontier-composer: #ffffff;
-  --frontier-elevated: #ecece8;
-  --frontier-hover: #e2e2dc;
-  --frontier-project: #ffffff;
-  --frontier-slot-bg: #161616;
-  --frontier-slot-fg: #ffffff;
-  --frontier-rule: #d6d6d2;
-  --frontier-rule-strong: #9e9e98;
-  --frontier-ink: #161616;
-  --frontier-muted: #5c5c5c;
-  --frontier-dim: #7a7a74;
-  --frontier-trace: var(--frontier-ink);
-  --frontier-danger: #b3261e;
-  --frontier-selection: rgb(255 250 0 / .55);
-  --frontier-hatch: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(22 22 22 / .20) 5px 6.5px);
-  --frontier-hatch-soft: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(22 22 22 / .11) 5px 6.5px);
-  --frontier-grid-line: rgb(22 22 22 / .042);
-  --frontier-btn-bg: #161616;
-  --frontier-btn-bg-hover: #2c2c2c;
-  --frontier-btn-bg-active: #000000;
-  --frontier-btn-fg: #ffffff;
-  --frontier-chip-bg: #e4e4e0;
-  --frontier-code-bg: #eaeae5;
-  --frontier-tooltip-bg: #161616;
-  --frontier-tooltip-fg: #f4f4f2;
-  --frontier-contour-opacity: .095;
-  --frontier-noise-opacity: .026;
+  /* 浅色四号谷地干水泥基座体系：哑光浅灰水泥 #E6E8E4 / 预制灰白板 #F5F6F3 / 零炫光实体阴影 */
+  --frontier-rail: #dcdfda;
+  --frontier-base: #e6e8e4;
+  --frontier-side: #e0e2dd;
+  --frontier-raised: #f5f6f3;
+  --frontier-composer: #f7f8f5;
+  --frontier-elevated: #eaede8;
+  --frontier-hover: #dfe2dc;
+  --frontier-project: #f4f5f2;
+  --frontier-well: #d3d6d0;
+  --frontier-slot-bg: #252826;
+  --frontier-slot-fg: #f4f5f2;
+  --frontier-rule: rgb(28 32 29 / .08);
+  --frontier-rule-strong: rgb(28 32 29 / .15);
+  --frontier-ink: #1e211f;
+  --frontier-muted: #5a605c;
+  --frontier-dim: #848b86;
+  --frontier-yellow: #f2dc00;
+  --frontier-yellow-hi: #f8e62e;
+  --frontier-yellow-press: #d6c200;
+  --frontier-cyan: #237d78;
+  --frontier-cyan-soft: rgb(35 125 120 / .11);
+  --frontier-amber: #c65d14;
+  --frontier-amber-soft: rgb(198 93 20 / .11);
+  --frontier-green: #248258;
+  --frontier-green-soft: rgb(36 130 88 / .11);
+  --frontier-tri-a: #d43682;
+  --frontier-tri-b: var(--frontier-yellow);
+  --frontier-tri-c: #22a876;
+  --frontier-charge-lead: #1e211f;
+  --frontier-charge-tail: rgb(30 33 31 / .62);
+  --frontier-focus-ring: rgb(30 33 31 / .30);
+  --frontier-mark: #171918;
+  --frontier-trace: var(--frontier-cyan);
+  --frontier-danger: #c83b2b;
+  --frontier-selection: rgb(242 220 0 / .44);
+  --frontier-hatch: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(28 32 29 / .075) 5px 6.5px);
+  --frontier-hatch-soft: repeating-linear-gradient(-45deg, transparent 0 5px, rgb(28 32 29 / .042) 5px 6.5px);
+  --frontier-hatch-on-yellow: repeating-linear-gradient(-45deg, rgb(22 24 22 / .06) 0 1px, transparent 1px 6px);
+  --frontier-grid-line: rgb(28 32 29 / .034);
+  --frontier-btn-bg: #252826;
+  --frontier-btn-bg-hover: var(--frontier-yellow);
+  --frontier-btn-bg-active: var(--frontier-yellow-press);
+  --frontier-btn-fg: #f4f5f2;
+  --frontier-chip-bg: #dde0da;
+  --frontier-code-bg: #e0e3dd;
+  --frontier-tooltip-bg: #242725;
+  --frontier-tooltip-fg: #f4f5f2;
+  --frontier-glass-surface: rgb(245 246 243 / .95);
+  --frontier-glass-tooltip: var(--frontier-tooltip-bg);
+  --frontier-contour-opacity: .068;
+  --frontier-noise-opacity: .024;
+  --frontier-shadow-btn: 0 1px 2px rgb(20 24 21 / .07), 0 3px 9px rgb(20 24 21 / .055), inset 0 1px 0 rgb(255 255 255 / .72);
+  --frontier-shadow-btn-hover: 0 2px 4px rgb(20 24 21 / .09), 0 6px 16px rgb(20 24 21 / .09), inset 0 1px 0 rgb(255 255 255 / .85);
+  --frontier-shadow-card: 0 1px 2px rgb(20 24 21 / .05), 0 8px 22px rgb(20 24 21 / .06), inset 0 1px 0 rgb(255 255 255 / .78);
+  --frontier-shadow-modal: 0 22px 54px rgb(20 24 21 / .17), 0 2px 6px rgb(20 24 21 / .06), inset 0 1px 0 rgb(255 255 255 / .85);
+  --frontier-shadow-yellow: 0 2px 8px rgb(20 24 21 / .13), inset 0 1px 0 rgb(255 255 255 / .46);
+  --frontier-shadow-well: inset 0 1px 2px rgb(20 24 21 / .11);
+  --frontier-ambient: none;
 
-  /* 浅色下强调色不可作文字/线条（1.1:1 不可见）：统一走墨色；按钮悬停走深墨兜底，匹配类再擦黄+墨字 */
+  /* 浅色下强调色不可作文字/线条（1.1:1 不可见）：统一走深炭墨色 */
   --app-color-text-accent: var(--frontier-ink);
   --app-color-text-on-accent: var(--frontier-mark);
-  --app-color-text-primary-solid: #ffffff;
-  --app-color-background-accent: rgb(255 250 0 / .40);
-  --app-color-background-accent-hover: rgb(255 250 0 / .58);
-  --app-color-background-accent-active: rgb(255 250 0 / .76);
-  --app-color-background-button-primary: #161616;
-  --app-color-background-button-primary-hover: #2c2c2c;
-  --app-color-background-button-primary-active: #000000;
-  --app-color-background-button-primary-inactive: #161616;
-  --app-color-text-button-primary: #ffffff;
+  --app-color-text-primary-solid: #f5f7fa;
+  --app-color-background-accent: rgb(252 232 3 / .34);
+  --app-color-background-accent-hover: rgb(252 232 3 / .52);
+  --app-color-background-accent-active: rgb(252 232 3 / .70);
+  --app-color-background-button-primary: #24272d;
+  --app-color-background-button-primary-hover: #32363e;
+  --app-color-background-button-primary-active: #16181d;
+  --app-color-background-button-primary-inactive: #24272d;
+  --app-color-text-button-primary: #f5f7fa;
   --app-color-background-tip-badge: var(--frontier-yellow);
   --app-color-text-tip-badge: var(--frontier-mark);
-  --app-color-background-danger-active: #b3261e;
+  --app-color-background-danger-active: #c83223;
   --app-color-background-status-warning: var(--frontier-yellow);
-  --app-color-border-warning: var(--frontier-ink);
+  --app-color-border-warning: var(--frontier-rule-strong);
   --app-color-text-warning: var(--frontier-ink);
   --app-color-icon-warning: var(--frontier-ink);
 }
@@ -260,7 +345,7 @@
 }
 
 :root[data-frontier] :focus-visible {
-  outline: 2px solid var(--frontier-trace);
+  outline: 2px solid color-mix(in srgb, var(--frontier-yellow) 84%, var(--frontier-ink) 16%);
   outline-offset: 2px;
 }
 
@@ -271,12 +356,11 @@
 :root[data-frontier] ::-webkit-scrollbar-track { background: transparent; }
 :root[data-frontier] ::-webkit-scrollbar-thumb {
   background: var(--frontier-rule-strong);
-  border-radius: 0;
+  border-radius: 2px;
 }
-:root[data-frontier] ::-webkit-scrollbar-thumb:hover { background: var(--frontier-ink); }
+:root[data-frontier] ::-webkit-scrollbar-thumb:hover { background: var(--frontier-muted); }
 
-/* ==================== 窗口顶边 3px 全宽三色条 + 干净工业顶栏（绝不覆写浮层 titlebar 的 position！） ==================== */
-/* 三色条直接固定贴在窗口最顶边，首次加载从左向右丝滑扫满全宽，绝不挂载到浮动的 titlebar 按钮上 */
+/* ==================== 窗口顶边 3px 谷地哑光工业漆三色校准带 + 干净顶栏 ==================== */
 :root[data-frontier] body::before {
   content: "";
   position: fixed;
@@ -285,53 +369,55 @@
   pointer-events: none;
   z-index: 9999;
   transform-origin: left center;
-  background: linear-gradient(90deg, #ff00f0 0 33.333%, var(--frontier-yellow) 33.333% 66.666%, #00ffa2 66.666% 100%);
+  background: linear-gradient(90deg, var(--frontier-tri-a) 0 33.333%, var(--frontier-tri-b) 33.333% 66.666%, var(--frontier-tri-c) 66.666% 100%);
+}
+:root[data-frontier][data-frontier-busy] body::before {
+  background: linear-gradient(90deg, var(--frontier-tri-a) 0%, var(--frontier-tri-b) 33%, var(--frontier-tri-c) 66%, var(--frontier-tri-a) 100%);
+  background-size: 200% 100%;
+  animation: frontier-tri-flow 2.4s linear infinite;
 }
 
 :root[data-frontier] [data-window-titlebar] {
-  background-color: #161616;
-  border-bottom: 1px solid #353535;
-  color: #ededed;
+  background-color: #161817;
+  border-bottom: 1px solid rgb(236 238 233 / .075);
+  color: #eceee9;
   font-family: var(--frontier-font-ui);
-  --app-color-text-primary: #ededed;
-  --app-color-text-foreground: #ededed;
-  --app-color-text-secondary: #a3a3a3;
-  --app-color-text-foreground-secondary: #a3a3a3;
-  --app-color-text-foreground-tertiary: #7a7a7a;
-  --app-color-icon-primary: #ededed;
-  --app-color-icon-secondary: #a3a3a3;
-  --frontier-ink: #ededed;
-  --frontier-muted: #a3a3a3;
-  --frontier-hover: #2c2c2c;
-  --frontier-raised: #222222;
-  --frontier-rule-strong: #525252;
+  --app-color-text-primary: #eceee9;
+  --app-color-text-foreground: #eceee9;
+  --app-color-text-secondary: #9fa6a0;
+  --app-color-text-foreground-secondary: #9fa6a0;
+  --app-color-text-foreground-tertiary: #6f7670;
+  --app-color-icon-primary: #eceee9;
+  --app-color-icon-secondary: #9fa6a0;
+  --frontier-ink: #eceee9;
+  --frontier-muted: #9fa6a0;
+  --frontier-hover: rgb(236 238 233 / .09);
+  --frontier-raised: #232625;
+  --frontier-rule-strong: rgb(236 238 233 / .15);
   --frontier-trace: var(--frontier-yellow);
 }
 
 :root[data-frontier] :is([data-window-titlebar], [data-app-shell-header-toolbar]) button {
-  border-radius: 0;
+  border-radius: 2px;
   color: var(--frontier-muted);
 }
 :root[data-frontier] :is([data-window-titlebar], [data-app-shell-header-toolbar]) button:is(:hover, :focus-visible) {
-  background:
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) left top / 4px 1px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) left top / 1px 4px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) right bottom / 4px 1px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) right bottom / 1px 4px no-repeat,
-    var(--frontier-hover);
+  background: var(--frontier-hover);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .10);
   color: var(--frontier-ink);
 }
 
-/* 内页顶栏：1px 细线 + 右侧极克制斜纹带 + 执行中分段 LED 协议同步推进条（保留 Codex 原生 position 不乱飘） */
+/* 内页顶栏：磨砂浅色/暗色底板 + 极淡结构发丝线 + 执行中分段 LED 协议同步推进条 */
 :root[data-frontier] :is([data-app-shell-page-header], [data-app-shell-inline-page-header]) {
   background:
-    var(--frontier-hatch-soft) right 16px center / min(20%, 120px) 8px no-repeat,
+    var(--frontier-hatch-soft) right 16px center / min(18%, 108px) 6px no-repeat,
     var(--frontier-rail);
   border-bottom: 1px solid var(--frontier-rule);
+  box-shadow: 0 4px 16px rgb(0 0 0 / .04);
   font-family: var(--frontier-font-ui);
 }
 
-/* 顶栏执行中纯 GPU 分段 LED 协议同步光带（深浅双色自适应 + 8px/11px 刻度遮罩） */
+/* 顶栏执行中纯 GPU 分段 LED 协议同步光带（协议青 -> 信号黄双色脉冲 + 8px/11px 刻度遮罩） */
 :root[data-frontier] :is([data-app-shell-page-header], [data-app-shell-inline-page-header])::after {
   content: "";
   position: absolute;
@@ -340,8 +426,8 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    color-mix(in srgb, var(--frontier-trace) 28%, transparent) 22%,
-    var(--frontier-trace) 76%,
+    var(--frontier-cyan) 34%,
+    var(--frontier-yellow) 78%,
     transparent 100%
   );
   -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 11px);
@@ -367,13 +453,14 @@
   isolation: isolate;
 }
 
-/* 真正边缘淡出的 40px 测绘格 + 交点十字锚点 + 工业微噪点层（z-index: -1，中央阅读区保持完全通透干净） */
+/* 大气空间景深光场 + 镜头暗角 + 边缘淡出测绘格 + 微噪点层（z-index: -1，让磨砂浮板真正透出空间纵深） */
 #frontier-grid-layer {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
+  background: var(--frontier-ambient);
 }
 #frontier-grid-layer::before {
   content: "";
@@ -449,19 +536,44 @@
   white-space: nowrap;
   line-height: 1;
 }
+#frontier-composer-telemetry .ef-tel-tri {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  opacity: .58;
+  transition: opacity 140ms var(--frontier-ease), transform 140ms var(--frontier-snap);
+}
+#frontier-composer-telemetry .ef-tel-tri i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+}
+#frontier-composer-telemetry .ef-tel-tri i:nth-child(1) { background: var(--frontier-tri-a); }
+#frontier-composer-telemetry .ef-tel-tri i:nth-child(2) { background: var(--frontier-tri-b); }
+#frontier-composer-telemetry .ef-tel-tri i:nth-child(3) { background: var(--frontier-tri-c); }
+#frontier-composer-telemetry.is-typing .ef-tel-tri {
+  opacity: 1;
+  transform: scale(1.12);
+}
+#frontier-composer-telemetry.is-running .ef-tel-tri {
+  opacity: 1;
+}
 #frontier-composer-telemetry .ef-tel-state {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 6px;
-  border: 1px solid var(--frontier-rule-strong);
+  padding: 3px 8px;
+  border: none;
+  border-radius: 2px;
   background: var(--frontier-raised);
+  box-shadow: var(--frontier-shadow-btn);
   color: var(--frontier-ink);
-  transition: background-color 140ms var(--frontier-expo-out), color 120ms var(--frontier-expo-out), border-color 140ms var(--frontier-expo-out);
+  transition: background-color 140ms var(--frontier-expo-out), color 120ms var(--frontier-expo-out), box-shadow 140ms var(--frontier-expo-out);
 }
 #frontier-composer-telemetry.is-running .ef-tel-state {
   background: var(--frontier-yellow);
-  border-color: var(--frontier-ink);
+  box-shadow: var(--frontier-shadow-yellow);
   color: var(--frontier-mark);
 }
 #frontier-composer-telemetry .ef-tel-dots {
@@ -500,21 +612,43 @@
   opacity: 1;
   transform: translateY(0);
 }
+#frontier-standby-brief .ef-sb-hero {
+  font-family: var(--frontier-font-ui);
+  font-size: clamp(22px, 2.4vw, 32px);
+  font-weight: 800;
+  font-stretch: 112%;
+  letter-spacing: .06em;
+  line-height: 1;
+  color: color-mix(in srgb, var(--frontier-ink) 11%, transparent);
+  margin-bottom: 2px;
+}
 #frontier-standby-brief .ef-sb-ruler {
-  width: 148px;
+  width: 176px;
   height: 5px;
   background:
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--frontier-ink) 28%, transparent) 0 1px, transparent 1px 8px) left bottom / 100% 3px no-repeat,
-    linear-gradient(90deg, var(--frontier-ink) 0 18px, color-mix(in srgb, var(--frontier-ink) 22%, transparent) 18px 100%) left top / 100% 1px no-repeat;
+    linear-gradient(90deg, var(--frontier-cyan) 0 22px, var(--frontier-yellow) 22px 40px, transparent 40px) left top / 100% 2px no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--frontier-ink) 24%, transparent) 0 1px, transparent 1px 8px) left bottom / 100% 3px no-repeat,
+    linear-gradient(90deg, transparent 44px, color-mix(in srgb, var(--frontier-ink) 18%, transparent) 44px 100%) left top / 100% 1px no-repeat;
 }
 #frontier-standby-brief .ef-sb-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--frontier-font-ui);
   font-size: 10.5px;
   font-weight: 700;
   font-stretch: 112%;
   letter-spacing: .12em;
   font-variant-numeric: tabular-nums;
-  color: color-mix(in srgb, var(--frontier-ink) 38%, transparent);
+  color: color-mix(in srgb, var(--frontier-ink) 44%, transparent);
+}
+#frontier-standby-brief .ef-sb-meta::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--frontier-green);
+  flex-shrink: 0;
 }
 
 /* 主对话区左上角当前项目背景水印（仅该对话属于项目时显示；宽留白走大号双行建筑标，窄/分屏自动切单行顶檐标尺且给首条消息留出呼吸缝，绝不遮挡或被遮挡） */
@@ -669,14 +803,14 @@
   color: color-mix(in srgb, var(--frontier-ink) 22%, transparent);
 }
 
-/* 阅读深度细线（挂在主对话区顶部，随滚动平滑 scaleX，纯 GPU 零回流） */
+/* 阅读深度细线（协议青 -> 信号黄微渐变，随滚动平滑 scaleX，纯 GPU 零回流） */
 #frontier-read-progress {
   position: absolute;
   inset: 0 0 auto 0;
   height: 2px;
   z-index: 4;
   pointer-events: none;
-  background: var(--frontier-trace);
+  background: linear-gradient(90deg, var(--frontier-cyan) 0%, var(--frontier-yellow) 100%);
   transform-origin: left center;
   transform: scaleX(0);
   opacity: 0;
@@ -687,30 +821,21 @@
 #frontier-read-progress.is-visible { opacity: .85; }
 :root[data-frontier][data-frontier-busy] #frontier-read-progress { opacity: 0; }
 
-/* 切主题锐利光学扫描刃（2px 高亮硬刃 + 1px 三色微色散 + 44px 斜纹拖尾，绝不挡操作） */
+/* 切主题谷地哑光三色快门扫描刃（干净利落无炫光） */
 #frontier-shutter-veil {
   position: fixed;
   inset: 0;
   z-index: 9996;
   pointer-events: none;
-  background:
-    linear-gradient(
-      104deg,
-      transparent calc(50% - 46px),
-      color-mix(in srgb, var(--frontier-ink) 10%, transparent) calc(50% - 46px),
-      color-mix(in srgb, var(--frontier-ink) 16%, transparent) calc(50% - 3px),
-      rgb(255 0 240 / .55) calc(50% - 3px) calc(50% - 2px),
-      var(--frontier-yellow) calc(50% - 2px) calc(50% + 1px),
-      rgb(0 255 162 / .55) calc(50% + 1px) calc(50% + 2px),
-      transparent calc(50% + 2px)
-    ),
-    repeating-linear-gradient(
-      -45deg,
-      transparent 0 4px,
-      color-mix(in srgb, var(--frontier-ink) 14%, transparent) 4px 5.5px
-    );
-  -webkit-mask-image: linear-gradient(104deg, transparent calc(50% - 48px), #000 calc(50% - 46px), #000 calc(50% + 3px), transparent calc(50% + 5px));
-  mask-image: linear-gradient(104deg, transparent calc(50% - 48px), #000 calc(50% - 46px), #000 calc(50% + 3px), transparent calc(50% + 5px));
+  background: linear-gradient(
+    104deg,
+    transparent calc(50% - 48px),
+    color-mix(in srgb, var(--frontier-ink) 8%, transparent) calc(50% - 28px),
+    var(--frontier-tri-a) calc(50% - 4px) calc(50% - 2.5px),
+    var(--frontier-tri-b) calc(50% - 2.5px) calc(50% + 1px),
+    var(--frontier-tri-c) calc(50% + 1px) calc(50% + 2.5px),
+    transparent calc(50% + 14px)
+  );
   transform: translateX(-60%);
 }
 
@@ -728,52 +853,55 @@
   pointer-events: none !important;
 }
 
-/* 实机硬边矩形点击外扩脉冲（不与按钮 ::before/::after/clip-path 冲突） */
+/* 实机柔和酸黄点击外扩脉冲（不与按钮 ::before/::after/clip-path 冲突） */
 .frontier-click-pulse {
   position: fixed;
   z-index: 9995;
   pointer-events: none;
-  border: 1.5px solid var(--frontier-trace);
+  border: 1.5px solid color-mix(in srgb, var(--frontier-yellow) 80%, transparent);
+  border-radius: 2px;
   box-sizing: border-box;
   will-change: transform, opacity;
 }
 
-/* ==================== 左侧栏与导航（游戏内实景细节：斜线纹分组带 + 细线端子 + 4px 悬停条） ==================== */
-:root[data-frontier] :is([data-sidebar-navigation-root], [data-app-shell-page-sidebar], [data-app-shell-feature-navigation]) {
+/* 左侧栏及 26.1209 浮动左面板统一磨砂无黑框材质 */
+:root[data-frontier] :is([data-sidebar-navigation-root], [data-app-shell-page-sidebar], [data-app-shell-feature-navigation], [data-app-shell-floating-left-panel]) {
   position: relative;
   isolation: isolate;
   background-color: var(--frontier-rail);
   border-right: 1px solid var(--frontier-rule);
   font-variant-numeric: tabular-nums;
 }
-
-/* 侧栏底边极克制 8px 斜线纹收口带 */
-:root[data-frontier] [data-sidebar-navigation-root]::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0 0;
-  height: 8px;
-  border-top: 1px solid var(--frontier-rule);
-  background: var(--frontier-hatch-soft);
-  pointer-events: none;
+:root[data-frontier] [data-app-shell-floating-left-panel] {
+  border-right: none;
+  border-radius: 3px;
+  background-color: var(--frontier-glass-surface);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--frontier-shadow-modal);
 }
 
-/* 不可点击的头像保持锐利直角（切角 = 可点击原则） */
+/* 去除旧版底边硬线条斜纹带，避免遮挡或干扰侧栏底部额度/账户栏 */
+:root[data-frontier] [data-sidebar-navigation-root]::after {
+  content: none;
+}
+
+/* 不可点击的头像保持微圆角利落块面 */
 :root[data-frontier] :is(.avatar, .avatar-image) {
-  border-radius: 0;
+  border-radius: 2px;
 }
 
 :root[data-frontier] :is(.sidebar-icon-button, .codex-avatar-button, [data-sidebar-header-search]) {
-  border-radius: 0;
+  border-radius: 2px;
   color: var(--frontier-muted);
 }
 :root[data-frontier] :is(.sidebar-icon-button, .codex-avatar-button, [data-sidebar-header-search]):is(:hover, :focus-visible) {
-  background: linear-gradient(-45deg, transparent 5px, var(--frontier-hover) 0);
+  background: var(--frontier-raised);
+  box-shadow: var(--frontier-shadow-btn);
   color: var(--frontier-ink);
 }
 
-/* 分组标题：底边左段 22px 粗墨标尺 + 1px 细线，绝不与长中文项目名重叠！ */
+/* 分组标题：极淡分割线 + 左端 18px 协议青微锚点 */
 :root[data-frontier] [data-sidebar-navigation-root] [data-app-action-sidebar-section-heading] {
   position: relative;
   padding-bottom: 4px;
@@ -782,17 +910,18 @@
   font-weight: 700;
   letter-spacing: .08em;
   background:
-    linear-gradient(90deg, var(--frontier-ink) 0 20px, transparent 20px) left bottom / 100% 2px no-repeat,
+    linear-gradient(90deg, var(--frontier-cyan) 0 18px, transparent 18px) left bottom / 100% 2px no-repeat,
     linear-gradient(90deg, var(--frontier-rule), transparent 90%) left bottom / 100% 1px no-repeat;
 }
 
-/* 项目行：顶边粗墨页签（悬停沿整条顶边伸开）+ 1px 细线 + 直角档案箱槽 */
+/* 项目行：无黑框悬浮块面 + 柔和投影 + 顶边协议青->信号黄渐变锚条 */
 :root[data-frontier] [data-sidebar-navigation-root] [data-app-action-sidebar-project-row] {
   position: relative;
   min-height: 34px;
-  border-radius: 0;
-  border: 1px solid var(--frontier-rule);
+  border-radius: 2px;
+  border: none;
   background: var(--frontier-project);
+  box-shadow: var(--frontier-shadow-btn);
   color: var(--frontier-ink);
   font-weight: 700;
   gap: 8px;
@@ -800,25 +929,26 @@
 :root[data-frontier] [data-sidebar-navigation-root] [data-app-action-sidebar-project-row]::before {
   content: "";
   position: absolute;
-  top: -1px;
-  left: -1px;
-  right: -1px;
-  height: 3px;
-  background: var(--frontier-ink);
-  transform: scaleX(0.24);
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--frontier-cyan) 0%, var(--frontier-yellow) 100%);
+  transform: scaleX(0.22);
   transform-origin: left;
+  opacity: .8;
   pointer-events: none;
 }
 :root[data-frontier] [data-sidebar-navigation-root] [data-app-action-sidebar-project-row]:is(:hover, :focus-visible) {
   background-color: var(--frontier-hover);
-  border-color: var(--frontier-ink);
+  box-shadow: var(--frontier-shadow-btn-hover);
 }
 :root[data-frontier] [data-sidebar-navigation-root] [data-app-action-sidebar-project-row]:is(:hover, :focus-visible)::before {
   transform: scaleX(1);
-  background: var(--frontier-trace);
+  opacity: 1;
 }
 
-/* 项目图标槽：直角墨块 + 原创档案箱矢量 */
+/* 项目图标槽：精工微圆角档案箱槽，悬停点亮酸黄反黑 */
 :root[data-frontier] [data-app-action-sidebar-project-row] [data-sidebar-project-container-id] {
   position: relative;
   display: inline-grid;
@@ -827,8 +957,15 @@
   height: 20px;
   min-inline-size: 20px;
   min-block-size: 20px;
+  border-radius: 2px;
   background: var(--frontier-slot-bg);
   color: var(--frontier-slot-fg);
+  transition: background-color 140ms var(--frontier-ease), color 140ms var(--frontier-ease), box-shadow 140ms var(--frontier-ease);
+}
+:root[data-frontier] [data-app-action-sidebar-project-row]:is(:hover, :focus-visible) [data-sidebar-project-container-id] {
+  background: var(--frontier-yellow);
+  color: var(--frontier-mark);
+  box-shadow: var(--frontier-shadow-yellow);
 }
 :root[data-frontier] [data-app-action-sidebar-project-row] [data-sidebar-project-container-id] > svg {
   opacity: 0;
@@ -880,7 +1017,7 @@
 :root[data-frontier] [data-sidebar-destination="skills"] .sidebar-item-icon::before { -webkit-mask: var(--ico-skills) center / contain no-repeat; mask: var(--ico-skills) center / contain no-repeat; }
 :root[data-frontier] [data-sidebar-destination="plugins"] .sidebar-item-icon::before { -webkit-mask: var(--ico-plugins) center / contain no-repeat; mask: var(--ico-plugins) center / contain no-repeat; }
 
-/* 新建会话主要按钮（排除 [aria-current="page"]，纯 GPU ::before 擦黄零重绘！） */
+/* 新建会话主要按钮（无黑框实心炭黑/纯白悬浮块 + 柔和投影 + 纯 GPU 擦黄） */
 :root[data-frontier] [data-sidebar-navigation-root] :is(
   [data-sidebar-destination="new-chat"],
   button[aria-label="New chat"],
@@ -890,12 +1027,14 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 0;
+  border: none;
+  border-radius: 2px;
   padding-inline-end: 18px;
   background-color: var(--frontier-btn-bg);
+  box-shadow: var(--frontier-shadow-btn);
   color: var(--frontier-btn-fg);
   font-weight: 700;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
 }
 :root[data-frontier] [data-sidebar-navigation-root] :is(
   [data-sidebar-destination="new-chat"],
@@ -907,7 +1046,8 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--frontier-yellow);
+  background-color: var(--frontier-yellow);
+  background-image: var(--frontier-hatch-on-yellow);
   transform: translateX(-101%);
   pointer-events: none;
 }
@@ -926,6 +1066,7 @@
   button[aria-label="新建聊天"]
 ):not([aria-current="page"]):is(:hover, :focus-visible) {
   color: var(--frontier-mark);
+  box-shadow: var(--frontier-shadow-yellow);
 }
 :root[data-frontier] [data-sidebar-navigation-root] :is(
   [data-sidebar-destination="new-chat"],
@@ -936,22 +1077,24 @@
   transform: translateX(0);
 }
 
-/* 侧栏导航激活项（隔离伪元素承载切角展开动画，固定内边距零布局抖动） */
-:root[data-frontier] .sidebar-item { border-radius: 0; }
+/* 侧栏导航激活项（无黑框悬浮酸黄块 + 轻阴影，固定内边距零布局抖动） */
+:root[data-frontier] .sidebar-item { border-radius: 2px; }
 :root[data-frontier] .sidebar-item:not([aria-current="page"], [data-active="true"], [data-app-action-sidebar-thread-active="true"]):is(:hover, :focus-visible) {
   background:
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) left center / 4px 100% no-repeat,
+    linear-gradient(var(--frontier-yellow), var(--frontier-yellow)) left center / 3px 68% no-repeat,
     var(--frontier-raised);
+  box-shadow: var(--frontier-shadow-btn);
 }
 :root[data-frontier] [data-sidebar-navigation-root] [data-sidebar-destination][aria-current="page"],
 :root[data-frontier] [data-sidebar-destination][aria-current="page"] {
   position: relative;
   isolation: isolate;
-  border-radius: 0;
+  border-radius: 2px;
   background: none !important;
   color: var(--frontier-mark) !important;
   font-weight: 700;
   clip-path: none !important;
+  box-shadow: var(--frontier-shadow-yellow);
 }
 :root[data-frontier] [data-sidebar-navigation-root] [data-sidebar-destination][aria-current="page"]::before,
 :root[data-frontier] [data-sidebar-destination][aria-current="page"]::before {
@@ -960,38 +1103,40 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  border-radius: 2px;
   background:
-    repeating-linear-gradient(-45deg, transparent 0 4px, rgb(22 22 22 / .12) 4px 5.5px) right center / 20px 100% no-repeat,
-    linear-gradient(90deg, var(--frontier-mark) 0 3px, transparent 3px) 0 0 / 100% 100% no-repeat,
-    linear-gradient(-45deg, transparent 7px, var(--frontier-yellow) 0);
+    repeating-linear-gradient(-45deg, transparent 0 4px, rgb(22 22 22 / .07) 4px 5.5px) right center / 24px 100% no-repeat,
+    linear-gradient(-45deg, transparent 6px, var(--frontier-yellow) 0);
   transform-origin: left center;
 }
 :root[data-frontier] [data-sidebar-destination][aria-current="page"] :is(svg, span, .sidebar-item-icon) {
   color: inherit;
 }
 
-/* 会话列表记录行：外框静止（彻底消除左缘悬停抖动），内部标题顺滑右移；激活项由 ::before 做切角机械展开动画 */
+/* 会话列表记录行：去密集底边硬线，改用悬浮白/磨砂块层次；激活项无黑框亮黄悬浮 */
 :root[data-frontier] [data-app-action-sidebar-project-list-id] {
   padding-inline-start: 8px;
 }
 :root[data-frontier] [data-app-action-sidebar-thread-row] {
   position: relative;
-  border-radius: 0;
-  border-bottom: 1px solid var(--frontier-rule);
+  border-radius: 2px;
+  border-bottom: none;
   contain: layout style;
 }
 :root[data-frontier] [data-app-action-sidebar-thread-row]:not([data-app-action-sidebar-thread-active="true"])::before {
   content: "";
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 4px;
-  background: var(--frontier-trace);
+  inset: 5px auto 5px 0;
+  width: 3px;
+  border-radius: 1px;
+  background: var(--frontier-yellow);
   transform: scaleY(0);
-  transform-origin: top center;
+  transform-origin: center;
   pointer-events: none;
 }
 :root[data-frontier] [data-app-action-sidebar-thread-row]:not([data-app-action-sidebar-thread-active="true"]):is(:hover, :focus-visible) {
   background-color: var(--frontier-raised);
+  box-shadow: var(--frontier-shadow-btn);
 }
 :root[data-frontier] [data-app-action-sidebar-thread-row]:not([data-app-action-sidebar-thread-active="true"]):is(:hover, :focus-visible)::before {
   transform: scaleY(1);
@@ -1001,9 +1146,10 @@
   isolation: isolate;
   overflow: hidden;
   border-color: transparent;
-  border-radius: 0;
+  border-radius: 2px;
   color: var(--frontier-mark);
   background: none !important;
+  box-shadow: var(--frontier-shadow-yellow);
 }
 :root[data-frontier] [data-app-action-sidebar-thread-active="true"]::before {
   content: "";
@@ -1012,9 +1158,8 @@
   z-index: -1;
   pointer-events: none;
   background:
-    repeating-linear-gradient(-45deg, transparent 0 4px, rgb(22 22 22 / .12) 4px 5.5px) right center / 20px 100% no-repeat,
-    linear-gradient(90deg, var(--frontier-mark) 0 3px, transparent 3px) 0 0 / 100% 100% no-repeat,
-    linear-gradient(-45deg, transparent 7px, var(--frontier-yellow) 0);
+    repeating-linear-gradient(-45deg, transparent 0 4px, rgb(22 22 22 / .07) 4px 5.5px) right center / 24px 100% no-repeat,
+    linear-gradient(-45deg, transparent 6px, var(--frontier-yellow) 0);
   transform-origin: left center;
 }
 :root[data-frontier] [data-app-action-sidebar-thread-active="true"]::after {
@@ -1044,21 +1189,21 @@
 }
 
 :root[data-frontier] [data-codex-xterm] {
-  border-radius: 0;
+  border-radius: 2px;
   background-color: var(--frontier-code-bg);
 }
 
 /* 关键防乱跳：不改变 [role="tab"] 的 padding / font-stretch / font-weight 宽度，避免与 Codex tab-strip-controller 宽测算冲突 */
 :root[data-frontier] :is([data-app-shell-tab-controller], [data-app-shell-tab-strip-controller], [data-app-shell-tabs]) [role="tab"] {
   position: relative;
-  border-radius: 0;
+  border-radius: 2px;
   color: var(--frontier-muted);
   font-weight: 600;
 }
 :root[data-frontier] :is([data-app-shell-tab-controller], [data-app-shell-tab-strip-controller], [data-app-shell-tabs]) [role="tab"]::after {
   content: "";
   position: absolute;
-  inset: auto 9px 1px 6px;
+  inset: auto 10px 1px 8px;
   height: 2px;
   background: var(--frontier-mark);
   transform: scaleX(0);
@@ -1067,12 +1212,14 @@
   pointer-events: none;
 }
 :root[data-frontier] :is([data-app-shell-tab-controller], [data-app-shell-tab-strip-controller], [data-app-shell-tabs]) [role="tab"]:not([aria-selected="true"]):is(:hover, :focus-visible) {
-  background-color: var(--frontier-hover);
+  background-color: var(--frontier-raised);
+  box-shadow: var(--frontier-shadow-btn);
   color: var(--frontier-ink);
 }
 :root[data-frontier] :is([data-app-shell-tab-controller], [data-app-shell-tab-strip-controller], [data-app-shell-tabs]) [role="tab"][aria-selected="true"] {
   position: relative;
-  background: linear-gradient(-45deg, transparent 6px, var(--frontier-yellow) 0);
+  background: linear-gradient(-45deg, transparent 5px, var(--frontier-yellow) 0);
+  box-shadow: var(--frontier-shadow-yellow);
   color: var(--frontier-mark);
   font-weight: 600;
 }
@@ -1084,24 +1231,25 @@
   color: inherit;
 }
 
-/* ==================== 额度显示：精准分格进度条 + 顶栏工业读数徽章（修复窄条/低比例隐身 Bug） ==================== */
+/* ==================== 额度显示：无黑框下沉槽分格进度条 + 顶栏悬浮读数块 ==================== */
 :root[data-frontier] [data-frontier-quota="bar"] {
   position: relative !important;
-  border-radius: 0 !important;
+  border-radius: 2px !important;
   overflow: hidden !important;
-  min-height: 9px !important;
-  background: var(--frontier-chip-bg) !important;
+  min-height: 8px !important;
+  background: var(--frontier-well) !important;
+  box-shadow: var(--frontier-shadow-well) !important;
   appearance: none !important;
   -webkit-appearance: none !important;
 }
 
-/* 修复核心 Bug：伪元素全宽 inset:0 + clip-path 按剩余比例精准切割 + 固定 6px/8px 分格，任何宽度和比例均清晰可见！ */
+/* 修复核心 Bug：伪元素全宽 inset:0 + 正常态走协议青->翡翠绿渐变分格，告警态切琥珀橙/信号黄 */
 :root[data-frontier] [data-frontier-quota="bar"]::before {
   content: "";
   position: absolute;
   inset: 0;
   width: 100%;
-  background: var(--frontier-trace);
+  background: linear-gradient(90deg, var(--frontier-cyan) 0%, var(--frontier-green) 100%);
   clip-path: inset(0 calc(100% - var(--frontier-quota-pct, 0%)) 0 0);
   -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
   mask-image: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
@@ -1109,21 +1257,21 @@
 }
 
 :root[data-frontier] [data-frontier-quota="bar"][data-frontier-quota-alert="true"]::before {
-  background: var(--frontier-yellow);
+  background: linear-gradient(90deg, var(--frontier-amber) 0%, var(--frontier-yellow) 100%);
 }
 
 :root[data-frontier] [data-frontier-quota="bar"] > * {
   opacity: 0 !important;
 }
 :root[data-frontier] progress[data-frontier-quota="bar"]::-webkit-progress-bar {
-  background: var(--frontier-chip-bg) !important;
-  border-radius: 0 !important;
+  background: var(--frontier-well) !important;
+  border-radius: 2px !important;
 }
 :root[data-frontier] progress[data-frontier-quota="bar"]::-webkit-progress-value {
   background: transparent !important;
 }
 
-/* 顶栏 / 侧栏额度表盘：方形宽体补零读数徽章 + 底部 3px 实时进度细条（低余量切黄块告警） */
+/* 顶栏 / 侧栏额度表盘：无黑框悬浮读数块 + 底部 2.5px 实时进度细条（低余量切亮黄告警） */
 :root[data-frontier] [data-frontier-quota="originium"],
 :root[data-frontier] [data-frontier-quota="icon"] {
   position: relative !important;
@@ -1132,9 +1280,11 @@
   justify-content: center !important;
   min-width: 38px !important;
   height: 22px !important;
-  padding: 0 5px 2px !important;
-  border: 1px solid var(--frontier-rule-strong) !important;
+  padding: 0 6px 2px !important;
+  border: none !important;
+  border-radius: 2px !important;
   background: var(--frontier-raised) !important;
+  box-shadow: var(--frontier-shadow-btn) !important;
   color: var(--frontier-ink) !important;
   font-family: var(--frontier-font-ui) !important;
   font-size: 10.5px !important;
@@ -1148,16 +1298,16 @@
   content: "";
   position: absolute;
   inset: auto 0 0 0;
-  height: 3px;
-  background: var(--frontier-trace);
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--frontier-cyan) 0%, var(--frontier-green) 100%);
   clip-path: inset(0 calc(100% - var(--frontier-quota-pct, 0%)) 0 0);
   pointer-events: none;
 }
 :root[data-frontier] [data-frontier-quota="originium"][data-frontier-quota-alert="true"],
 :root[data-frontier] [data-frontier-quota="icon"][data-frontier-quota-alert="true"] {
-  background: var(--frontier-yellow) !important;
-  color: var(--frontier-mark) !important;
-  border-color: var(--frontier-ink) !important;
+  background: var(--frontier-amber) !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 12px color-mix(in srgb, var(--frontier-amber) 34%, transparent) !important;
 }
 :root[data-frontier] [data-frontier-quota="originium"][data-frontier-quota-alert="true"]::before,
 :root[data-frontier] [data-frontier-quota="icon"][data-frontier-quota-alert="true"]::before {
@@ -1177,15 +1327,28 @@
   line-height: 1;
 }
 
-/* ==================== 输入区：1px 墨框 + 顶边粗墨页签伸开 + 45°硬边斜线纹影子 ==================== */
+/* ==================== 输入区：无黑框悬浮磨砂卡片 + 柔和环境投影 + 顶边细黄校准条 ==================== */
 :root[data-frontier] [data-codex-composer-root] {
   overflow: visible !important;
 }
-:root[data-frontier] [data-codex-composer-root] [data-composer-utility-bar-variant="home"] {
-  border-radius: 0 !important;
+:root[data-frontier] [data-codex-composer-root] :is([data-composer-utility-bar-variant="home"], [data-composer-placement="home"]) {
+  border-radius: 3px !important;
   box-shadow: none !important;
   background-color: transparent !important;
   overflow: visible !important;
+}
+
+/* Codex 26.1209 新增：审批/权限请求浮卡 & 工具轨 */
+:root[data-frontier] [data-codex-composer-root] [data-composer-request-card] {
+  border: none !important;
+  border-radius: 3px !important;
+  background-color: var(--frontier-glass-surface);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 3px 0 0 var(--frontier-yellow), var(--frontier-shadow-card) !important;
+}
+:root[data-frontier] [data-codex-composer-root] [data-composer-utility-rail] {
+  border-radius: 2px;
 }
 
 :root[data-frontier] [data-codex-composer-root] :is(
@@ -1195,76 +1358,72 @@
   [data-composer-surface-variant] > div,
   [data-composer-body] > div
 ) {
-  border-radius: 0 !important;
+  border-radius: 3px !important;
 }
 
 :root[data-frontier] [data-codex-composer-root] :is(
-  [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"]),
-  [data-composer-utility-bar-variant="home"] [data-composer-body]
+  [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"], [data-composer-placement="home"]),
+  [data-composer-utility-bar-variant="home"] [data-composer-body],
+  [data-composer-placement="home"] [data-composer-body]
 ) {
   position: relative;
-  border: 1px solid var(--frontier-rule-strong) !important;
-  border-radius: 0 !important;
+  border: none !important;
+  border-radius: 3px !important;
   overflow: visible !important;
   background-color: var(--frontier-composer);
-  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--frontier-shadow-card) !important;
   isolation: isolate;
 }
 
-/* 顶边 3px 纯墨机械页签 + 左端固定 18px 精密三色校准码（clip-path 展开，色标零拉伸、零变色闪烁） */
+/* 顶边 2.5px 精密三色色标（6px 粉 · 6px 黄 · 6px 绿）+ 深色纯白 / 浅色炭墨平滑充能条（聚焦/悬停丝滑展开，色标零拉伸） */
 :root[data-frontier] [data-codex-composer-root] :is(
-  [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"]),
-  [data-composer-utility-bar-variant="home"] [data-composer-body]
+  [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"], [data-composer-placement="home"]),
+  [data-composer-utility-bar-variant="home"] [data-composer-body],
+  [data-composer-placement="home"] [data-composer-body]
 )::before {
   content: "";
   position: absolute;
-  top: -1px;
-  left: -1px;
-  right: -1px;
-  height: 3px;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
   background: linear-gradient(
     90deg,
-    #ff00f0 0 6px,
-    var(--frontier-yellow) 6px 12px,
-    #00ffa2 12px 18px,
+    var(--frontier-tri-a) 0 6px,
+    var(--frontier-tri-b) 6px 12px,
+    var(--frontier-tri-c) 12px 18px,
     transparent 18px 21px,
-    var(--frontier-ink) 21px 100%
+    var(--frontier-charge-lead) 21px 92px,
+    var(--frontier-charge-tail) 92px 100%
   );
-  clip-path: inset(0 calc(100% - 108px) 0 0);
+  clip-path: inset(0 calc(100% - 92px) 0 0);
+  border-radius: 3px 3px 0 0;
   pointer-events: none;
   z-index: 2;
 }
 
-/* 右下角画框式 45° 硬边斜线纹“影子”：用 L 形 clip-path 严格限定在框外 6px，绝不透进白底输入框内部！ */
+/* 移除旧版漫画斜线黑影，保持干净悬浮通透感 */
 :root[data-frontier] [data-codex-composer-root] :is(
-  [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"]),
-  [data-composer-utility-bar-variant="home"] [data-composer-body]
+  [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"], [data-composer-placement="home"]),
+  [data-composer-utility-bar-variant="home"] [data-composer-body],
+  [data-composer-placement="home"] [data-composer-body]
 )::after {
-  content: "";
-  position: absolute;
-  inset: 6px -6px -6px 6px;
-  z-index: 0;
-  background: var(--frontier-hatch);
-  clip-path: polygon(
-    calc(100% - 6px) 0,
-    100% 0,
-    100% 100%,
-    0 100%,
-    0 calc(100% - 6px),
-    calc(100% - 6px) calc(100% - 6px)
-  );
-  pointer-events: none;
+  content: none;
 }
 
 :root[data-frontier] [data-codex-composer-root] :is(
-  [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"]),
-  [data-composer-utility-bar-variant="home"] [data-composer-body]
+  [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"], [data-composer-placement="home"]),
+  [data-composer-utility-bar-variant="home"] [data-composer-body],
+  [data-composer-placement="home"] [data-composer-body]
 ):focus-within {
-  border-color: var(--frontier-trace) !important;
+  box-shadow: var(--frontier-shadow-btn-hover), 0 0 0 1.5px var(--frontier-focus-ring) !important;
 }
 :root[data-frontier] [data-codex-composer-root] :is(
-  [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"]),
-  [data-composer-utility-bar-variant="home"] [data-composer-body]
+  [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"], [data-composer-placement="home"]),
+  [data-composer-utility-bar-variant="home"] [data-composer-body],
+  [data-composer-placement="home"] [data-composer-body]
 ):is(:hover, :focus-within)::before {
   clip-path: inset(0 0 0 0);
 }
@@ -1310,9 +1469,9 @@
   animation: frontier-caret-blink 1.06s ease-in-out infinite;
 }
 
-/* 附件成对键值切角芯片（右侧留足安全边距）；静态文件图标保持直角 */
+/* 附件悬浮芯片（无黑描边 + 左侧 3px 协议青锚条 + 柔和投影） */
 :root[data-frontier] :is([data-user-message-file-icon], .attachment-icon, .bg-codex-icon) {
-  border-radius: 0;
+  border-radius: 2px;
   background-color: var(--frontier-slot-bg);
   color: var(--frontier-slot-fg);
 }
@@ -1320,19 +1479,21 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: 0;
-  border-inline-start: 3px solid var(--frontier-ink);
-  padding: 2px 14px 2px 6px;
-  background: linear-gradient(-45deg, transparent 6px, var(--frontier-chip-bg) 0);
+  border-radius: 2px;
+  border: none;
+  padding: 3px 12px 3px 8px;
+  background: var(--frontier-elevated);
+  box-shadow: inset 3px 0 0 var(--frontier-cyan), var(--frontier-shadow-btn);
   font-family: var(--frontier-font-ui);
   font-stretch: 112%;
 }
 
-/* 只读模式标签：直角实线框（.ef-state 语义） */
+/* 只读模式标签：无黑框悬浮明度块 */
 :root[data-frontier] [data-composer-mode-tag] {
-  border-radius: 0;
-  border: 1px solid var(--frontier-ink);
-  background-color: var(--frontier-raised);
+  border-radius: 2px;
+  border: none;
+  background-color: var(--frontier-elevated);
+  box-shadow: var(--frontier-shadow-btn);
   color: var(--frontier-ink);
   font-family: var(--frontier-font-ui);
   font-size: 11px;
@@ -1341,29 +1502,26 @@
 }
 
 :root[data-frontier] [data-codex-composer-root] button:not(.bg-composer-primary, .bg-button-primary, [data-variant="primary"], .native-only-primary) {
-  border-radius: 0;
+  border-radius: 2px;
   color: var(--frontier-muted);
 }
 :root[data-frontier] [data-codex-composer-root] button:not(.bg-composer-primary, .bg-button-primary, [data-variant="primary"], .native-only-primary):is(:hover, :focus-visible) {
-  background:
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) left top / 5px 1px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) left top / 1px 5px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) right bottom / 5px 1px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) right bottom / 1px 5px no-repeat,
-    var(--frontier-hover);
+  background: var(--frontier-elevated);
+  box-shadow: var(--frontier-shadow-btn);
   color: var(--frontier-ink);
 }
 
-/* 输入框底栏模型触发按钮（如 GPT-6.2 Sol 中）：实机选择器 button[data-composer-navigation-target="reasoning"] + 1px 细墨框 + Saira 宽体 + 右下 5px 微切角 + 悬停对角准星 */
+/* 输入框底栏模型触发按钮（覆盖 26.1209 [data-composer-trailing-controls] 下拉键与 reasoning/model-picker，绝不误拉纯图标语音/发送钮） */
 :root[data-frontier] [data-codex-composer-root] :is(
   button[data-composer-navigation-target="reasoning"],
   [data-composer-trailing-picker] button,
+  [data-composer-trailing-controls] button[aria-haspopup],
   [data-composer-model-picker] button
 ) {
   position: relative;
   isolation: isolate;
-  border-radius: 0 !important;
-  border: 1px solid var(--frontier-rule-strong) !important;
+  border-radius: 2px !important;
+  border: none !important;
   background: var(--frontier-elevated) !important;
   color: var(--frontier-ink) !important;
   --composer-dropdown-label-color: var(--frontier-ink);
@@ -1374,15 +1532,16 @@
   --button-text-color: var(--frontier-ink);
   font-family: var(--frontier-font-ui) !important;
   font-weight: 700 !important;
-  font-stretch: 110% !important;
+  font-stretch: 108% !important;
   letter-spacing: .03em;
   padding-inline: 10px 14px !important;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%) !important;
-  box-shadow: none !important;
+  box-shadow: var(--frontier-shadow-btn) !important;
 }
 :root[data-frontier] [data-codex-composer-root] :is(
   button[data-composer-navigation-target="reasoning"],
   [data-composer-trailing-picker] button,
+  [data-composer-trailing-controls] button[aria-haspopup],
   [data-composer-model-picker] button
 )::before {
   opacity: 0 !important;
@@ -1391,59 +1550,56 @@
 :root[data-frontier] [data-codex-composer-root] :is(
   button[data-composer-navigation-target="reasoning"],
   [data-composer-trailing-picker] button,
+  [data-composer-trailing-controls] button[aria-haspopup],
   [data-composer-model-picker] button
 ):is(:hover, :focus-visible) {
-  border-color: var(--frontier-ink) !important;
-  background:
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) 2px 2px / 5px 1px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) 2px 2px / 1px 5px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) 2px calc(100% - 2px) / 5px 1px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) 2px calc(100% - 2px) / 1px 5px no-repeat,
-    var(--frontier-hover) !important;
+  background: var(--frontier-hover) !important;
+  box-shadow: var(--frontier-shadow-btn-hover) !important;
   color: var(--frontier-ink) !important;
 }
 :root[data-frontier] [data-codex-composer-root] :is(
   button[data-composer-navigation-target="reasoning"],
   [data-composer-trailing-picker] button,
+  [data-composer-trailing-controls] button[aria-haspopup],
   [data-composer-model-picker] button
 ):is([aria-expanded="true"], [data-state="open"]) {
-  border-color: var(--frontier-ink) !important;
-  background:
-    linear-gradient(90deg, var(--frontier-yellow) 0 3px, transparent 3px) left center / 100% 100% no-repeat,
-    var(--frontier-hover) !important;
+  background: var(--frontier-hover) !important;
+  box-shadow: inset 3px 0 0 var(--frontier-yellow), var(--frontier-shadow-btn-hover) !important;
   color: var(--frontier-ink) !important;
 }
 :root[data-frontier] [data-codex-composer-root] :is(
   button[data-composer-navigation-target="reasoning"],
   [data-composer-trailing-picker] button,
+  [data-composer-trailing-controls] button[aria-haspopup],
   [data-composer-model-picker] button
 ):active {
-  transform: translateY(1px) scale(0.985);
+  transform: scale(0.975);
 }
 :root[data-frontier] [data-codex-composer-root] :is(
   [class*="ModelPickerTriggerModelLabel-"],
-  [class*="ModelPickerTriggerModelText-"]
+  [class*="ModelPickerTriggerModelText-"],
+  [class*="ModelPickerTriggerLabel-"]
 ) {
   color: var(--frontier-ink) !important;
   font-family: var(--frontier-font-ui) !important;
   font-weight: 700 !important;
 }
-:root[data-frontier] [data-codex-composer-root] [class*="ModelPickerTriggerEffortLabel-"] {
-  color: var(--frontier-muted) !important;
+:root[data-frontier] [data-codex-composer-root] :is([class*="ModelPickerTriggerEffortLabel-"], [class*="FittedEffortLabel-"]) {
+  color: var(--frontier-cyan) !important;
   font-family: var(--frontier-font-ui) !important;
   font-weight: 700 !important;
 }
-:root[data-frontier][data-theme="dark"] [data-codex-composer-root] [class*="ModelPickerTriggerEffortLabel-"] {
-  color: var(--frontier-yellow) !important;
+:root[data-frontier][data-theme="dark"] [data-codex-composer-root] :is([class*="ModelPickerTriggerEffortLabel-"], [class*="FittedEffortLabel-"]) {
+  color: var(--frontier-cyan) !important;
 }
 
-/* 输入框底栏权限按钮（默认态与完全访问告警态）：实机选择器 button[data-composer-navigation-target="permissions"] */
+/* 输入框底栏权限按钮（无黑框悬浮块 + 柔和投影） */
 :root[data-frontier] [data-codex-composer-root] button[data-composer-navigation-target="permissions"] {
   position: relative;
   isolation: isolate;
-  border-radius: 0 !important;
-  border: 1px solid var(--frontier-rule-strong) !important;
-  background: var(--frontier-raised) !important;
+  border-radius: 2px !important;
+  border: none !important;
+  background: var(--frontier-elevated) !important;
   color: var(--frontier-ink) !important;
   --composer-dropdown-label-color: var(--frontier-ink);
   --composer-dropdown-label-value-color: var(--frontier-ink);
@@ -1455,97 +1611,87 @@
   letter-spacing: .02em;
   padding-inline: 10px 13px !important;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%) !important;
-  box-shadow: none !important;
+  box-shadow: var(--frontier-shadow-btn) !important;
 }
 :root[data-frontier] [data-codex-composer-root] button[data-composer-navigation-target="permissions"]::before {
   opacity: 0 !important;
   background: transparent !important;
 }
 :root[data-frontier] [data-codex-composer-root] button[data-composer-navigation-target="permissions"]:is(:hover, :focus-visible, [aria-expanded="true"], [data-state="open"]) {
-  border-color: var(--frontier-ink) !important;
   background: var(--frontier-hover) !important;
+  box-shadow: var(--frontier-shadow-btn-hover) !important;
   color: var(--frontier-ink) !important;
 }
 :root[data-frontier] [data-codex-composer-root] button[data-composer-navigation-target="permissions"]:active {
-  transform: translateY(1px) scale(0.985);
+  transform: scale(0.975);
 }
 
-/* 输入框底栏“完全访问”权限告警态：清除 Codex 内层 data-composer-dropdown-foreground="warning" / .text-warning 的裸橘棕色，改用终末地“左 4px 黄旗 + 1px 细框 + 微切角”工业状态标签 */
+/* 输入框底栏“完全访问”权限告警态：终末地工程琥珀橙（左 3.5px 琥珀橙锚条 + 暖琥珀微透底板，与主按钮酸黄清晰分层） */
 :root[data-frontier] [data-codex-composer-root] :is(
   button[data-composer-navigation-target="permissions"]:has([data-composer-dropdown-foreground="warning"], .text-warning),
   button[data-color="warning"]
 ) {
   position: relative;
   isolation: isolate;
-  border-radius: 0 !important;
-  border: 1px solid var(--frontier-rule-strong) !important;
-  background:
-    linear-gradient(90deg, var(--frontier-yellow) 0 4px, transparent 4px) left center / 100% 100% no-repeat,
-    var(--frontier-raised) !important;
-  color: var(--frontier-ink) !important;
-  --composer-dropdown-label-color: var(--frontier-ink) !important;
-  --composer-dropdown-label-value-color: var(--frontier-ink) !important;
-  --button-text-color: var(--frontier-ink);
-  --color-text-warning: var(--frontier-ink) !important;
-  --color-text-warning-ghost: var(--frontier-ink);
-  --color-text-warning-ghost-hover: var(--frontier-ink);
+  border-radius: 2px !important;
+  border: none !important;
+  background: var(--frontier-amber-soft) !important;
+  color: var(--frontier-amber) !important;
+  --composer-dropdown-label-color: var(--frontier-amber) !important;
+  --composer-dropdown-label-value-color: var(--frontier-amber) !important;
+  --button-text-color: var(--frontier-amber);
+  --color-text-warning: var(--frontier-amber) !important;
+  --color-text-warning-ghost: var(--frontier-amber);
+  --color-text-warning-ghost-hover: var(--frontier-amber);
   font-family: var(--frontier-font-ui) !important;
   font-weight: 700 !important;
   letter-spacing: .02em;
   padding-inline: 11px 13px !important;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%) !important;
-  box-shadow: none !important;
+  box-shadow: inset 3.5px 0 0 var(--frontier-amber), var(--frontier-shadow-btn) !important;
 }
 :root[data-frontier] [data-codex-composer-root] :is(
   button[data-composer-navigation-target="permissions"]:has([data-composer-dropdown-foreground="warning"], .text-warning),
   button[data-color="warning"]
 ) :is([data-composer-dropdown-foreground="warning"], [class*="ComposerDropdownLabel"], svg, span, .text-warning) {
-  --composer-dropdown-label-color: var(--frontier-ink) !important;
-  --composer-dropdown-label-value-color: var(--frontier-ink) !important;
-  color: var(--frontier-ink) !important;
+  --composer-dropdown-label-color: var(--frontier-amber) !important;
+  --composer-dropdown-label-value-color: var(--frontier-amber) !important;
+  color: var(--frontier-amber) !important;
 }
 :root[data-frontier][data-theme="dark"] [data-codex-composer-root] :is(
   button[data-composer-navigation-target="permissions"]:has([data-composer-dropdown-foreground="warning"], .text-warning),
   button[data-color="warning"]
 ) {
-  border-color: color-mix(in srgb, var(--frontier-yellow) 52%, var(--frontier-rule)) !important;
-  background:
-    linear-gradient(90deg, var(--frontier-yellow) 0 4px, transparent 4px) left center / 100% 100% no-repeat,
-    var(--frontier-elevated) !important;
+  background: var(--frontier-amber-soft) !important;
 }
 :root[data-frontier][data-theme="dark"] [data-codex-composer-root] :is(
   button[data-composer-navigation-target="permissions"]:has([data-composer-dropdown-foreground="warning"], .text-warning),
   button[data-color="warning"]
 ) :is(svg, [class*="ComposerDropdownLabelIcon-"], [class*="ComposerDropdownLabelIcon-"] svg) {
-  color: var(--frontier-yellow) !important;
+  color: var(--frontier-amber) !important;
 }
 :root[data-frontier] [data-codex-composer-root] :is(
   button[data-composer-navigation-target="permissions"]:has([data-composer-dropdown-foreground="warning"], .text-warning),
   button[data-color="warning"]
 ):is(:hover, :focus-visible, [aria-expanded="true"], [data-state="open"]) {
-  border-color: var(--frontier-ink) !important;
-  background:
-    linear-gradient(90deg, var(--frontier-yellow) 0 4px, transparent 4px) left center / 100% 100% no-repeat,
-    color-mix(in srgb, var(--frontier-yellow) 22%, var(--frontier-raised)) !important;
-  color: var(--frontier-ink) !important;
+  background: color-mix(in srgb, var(--frontier-amber) 22%, var(--frontier-raised)) !important;
+  box-shadow: inset 3.5px 0 0 var(--frontier-amber), var(--frontier-shadow-btn-hover) !important;
+  color: var(--frontier-amber) !important;
 }
 :root[data-frontier][data-theme="dark"] [data-codex-composer-root] :is(
   button[data-composer-navigation-target="permissions"]:has([data-composer-dropdown-foreground="warning"], .text-warning),
   button[data-color="warning"]
 ):is(:hover, :focus-visible, [aria-expanded="true"], [data-state="open"]) {
-  border-color: var(--frontier-yellow) !important;
-  background:
-    linear-gradient(90deg, var(--frontier-yellow) 0 4px, transparent 4px) left center / 100% 100% no-repeat,
-    color-mix(in srgb, var(--frontier-yellow) 16%, var(--frontier-elevated)) !important;
+  background: color-mix(in srgb, var(--frontier-amber) 24%, var(--frontier-elevated)) !important;
 }
 :root[data-frontier] [data-codex-composer-root] :is(
   button[data-composer-navigation-target="permissions"]:has([data-composer-dropdown-foreground="warning"], .text-warning),
   button[data-color="warning"]
 ):active {
-  transform: translateY(1px) scale(0.985);
+  transform: scale(0.975);
 }
 
-/* 发送主按钮 & 显式主按钮 & Codex 原生 solid primary 按钮：纯 GPU ::before 擦黄 + 切角三向内角标 + 禁用态清晰可读 */
+/* 发送主按钮 & 实心主按钮：无黑框实心悬浮块 + 6px 微切角 + 纯 GPU 淡斜纹擦黄 + 柔和投影 */
 :root[data-frontier] :is(
   [data-codex-composer-root] .bg-composer-primary,
   .bg-button-primary,
@@ -1557,12 +1703,14 @@
   overflow: hidden;
   flex-shrink: 0;
   white-space: nowrap;
-  border-radius: 0;
+  border: none;
+  border-radius: 2px;
   --button-background-color: transparent;
   --button-background-color-hover: transparent;
   --button-background-color-active: transparent;
   --button-text-color: var(--frontier-btn-fg);
   background-color: var(--frontier-btn-bg);
+  box-shadow: var(--frontier-shadow-btn);
   color: var(--frontier-btn-fg);
   font-weight: 700;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%);
@@ -1577,14 +1725,8 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(var(--frontier-mark), var(--frontier-mark)) 3px 3px / 5px 1.5px no-repeat,
-    linear-gradient(var(--frontier-mark), var(--frontier-mark)) 3px 3px / 1.5px 5px no-repeat,
-    linear-gradient(var(--frontier-mark), var(--frontier-mark)) calc(100% - 3px) 3px / 5px 1.5px no-repeat,
-    linear-gradient(var(--frontier-mark), var(--frontier-mark)) calc(100% - 3px) 3px / 1.5px 5px no-repeat,
-    linear-gradient(var(--frontier-mark), var(--frontier-mark)) 3px calc(100% - 3px) / 5px 1.5px no-repeat,
-    linear-gradient(var(--frontier-mark), var(--frontier-mark)) 3px calc(100% - 3px) / 1.5px 5px no-repeat,
-    var(--frontier-yellow);
+  background-color: var(--frontier-yellow);
+  background-image: var(--frontier-hatch-on-yellow);
   transform: translateX(-101%);
   pointer-events: none;
 }
@@ -1597,6 +1739,7 @@
 :root[data-frontier] :is([data-codex-composer-root] .bg-composer-primary, .bg-button-primary, button[data-variant="primary"], button[data-variant="solid"][data-color="primary"]):not(:disabled, [data-disabled], [aria-disabled="true"]):is(:hover, :focus-visible) {
   --button-text-color: var(--frontier-mark);
   color: var(--frontier-mark) !important;
+  box-shadow: var(--frontier-shadow-yellow);
 }
 :root[data-frontier] :is([data-codex-composer-root] .bg-composer-primary, .bg-button-primary, button[data-variant="primary"], button[data-variant="solid"][data-color="primary"]):not(:disabled, [data-disabled], [aria-disabled="true"], [aria-busy="true"]):is(:hover, :focus-visible)::before {
   transform: translateX(0);
@@ -1638,7 +1781,7 @@
 :root[data-frontier] [data-turn-disclosure-button] {
   position: relative;
   overflow: hidden;
-  border-radius: 0 !important;
+  border-radius: 2px !important;
   padding-inline-start: 10px;
   background:
     linear-gradient(90deg, var(--frontier-rule-strong) 0 3px, transparent 3px) left center / 3px 60% no-repeat;
@@ -1687,7 +1830,7 @@
   position: absolute;
   inset: auto 0 0 3px;
   height: 2px;
-  background: linear-gradient(90deg, transparent 0%, var(--frontier-trace) 24%, var(--frontier-yellow) 76%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, var(--frontier-cyan) 28%, var(--frontier-yellow) 78%, transparent 100%);
   transform: translateX(-100%);
   pointer-events: none;
   will-change: transform;
@@ -1707,7 +1850,7 @@
   inset-inline-start: 0;
   width: 3px;
   height: 48px;
-  background: linear-gradient(180deg, transparent 0%, var(--frontier-trace) 36%, var(--frontier-yellow) 80%, transparent 100%);
+  background: linear-gradient(180deg, transparent 0%, var(--frontier-cyan) 36%, var(--frontier-yellow) 80%, transparent 100%);
   pointer-events: none;
   opacity: 0;
   will-change: transform, opacity;
@@ -1715,7 +1858,7 @@
 
 :root[data-frontier] [data-turn-activity-window] {
   position: relative;
-  border-radius: 0;
+  border-radius: 2px;
   border-inline-start: 1px dashed var(--frontier-rule-strong);
   padding-inline-start: 12px;
   contain: layout style;
@@ -1752,7 +1895,7 @@
   inset-inline-start: 0;
   width: 3px;
   height: 54px;
-  background: linear-gradient(180deg, transparent 0%, var(--frontier-trace) 36%, var(--frontier-yellow) 80%, transparent 100%);
+  background: linear-gradient(180deg, transparent 0%, var(--frontier-cyan) 36%, var(--frontier-yellow) 80%, transparent 100%);
   pointer-events: none;
   opacity: 0;
   will-change: transform, opacity;
@@ -1780,12 +1923,12 @@
   will-change: transform, opacity;
 }
 
-/* 4. 代码 Diff 变更视图：工业图纸标尺 + 删除行极淡 -45° 斜线底纹（保持代码高可读） */
+/* 4. 代码 Diff 变更视图：协议青标尺 + 新增行系统绿 + 删除行警示红斜纹 */
 :root[data-frontier] :is([data-diffs-header], [data-diffs-code-view-header]) {
-  border-radius: 0;
+  border-radius: 2px;
   border-bottom: 1px solid var(--frontier-rule);
   background:
-    linear-gradient(90deg, var(--frontier-ink) 0 4px, transparent 4px) left center / 4px 100% no-repeat,
+    linear-gradient(90deg, var(--frontier-cyan) 0 3px, transparent 3px) left center / 3px 100% no-repeat,
     var(--frontier-rail);
   font-family: var(--frontier-font-ui);
   font-variant-numeric: tabular-nums;
@@ -1795,154 +1938,213 @@
   box-shadow: inset 2px 0 0 var(--frontier-danger);
 }
 :root[data-frontier] :is(.bg-\[var\(--color-codex-diff-added\)\], [data-additions] [data-line], [data-line-type="change-addition"]) {
-  box-shadow: inset 2px 0 0 var(--frontier-trace);
+  box-shadow: inset 2px 0 0 var(--frontier-green);
 }
 
-/* 6. 消息底部操作栏（复制/重试/赞踩）：悬停切角微块 + 流畅微滑反馈 */
+/* 6. 消息底部操作栏（复制/重试/赞踩）：无黑框悬浮块 + 轻抬反馈 */
 :root[data-frontier] :is([data-turn-response], [data-message-author-role="assistant"]) [data-toolbar-action],
 :root[data-frontier] :is([data-turn-response], [data-message-author-role="assistant"]) [data-actions-placement] button {
-  border-radius: 0;
-  transition: background-color 180ms var(--frontier-silk), color 160ms var(--frontier-silk), transform 180ms var(--frontier-silk);
+  border-radius: 2px;
+  transition: background-color 140ms var(--frontier-ease), color 140ms var(--frontier-ease), box-shadow 140ms var(--frontier-ease), transform 140ms var(--frontier-snap);
 }
 :root[data-frontier] :is([data-turn-response], [data-message-author-role="assistant"]) [data-toolbar-action]:is(:hover, :focus-visible),
 :root[data-frontier] :is([data-turn-response], [data-message-author-role="assistant"]) [data-actions-placement] button:is(:hover, :focus-visible) {
-  background: linear-gradient(-45deg, transparent 5px, var(--frontier-hover) 0);
+  background: var(--frontier-raised);
+  box-shadow: var(--frontier-shadow-btn);
   color: var(--frontier-ink);
   transform: translateY(-1px);
 }
 
-/* ==================== 对话正文、链接与代码块 ==================== */
+/* ==================== 对话正文、链接与代码块（克制收束：正文区零多余彩点，纯靠磨砂浮板与协议青/黄锚线） ==================== */
 :root[data-frontier] [data-user-message-bubble] {
   position: relative;
-  border-radius: 0;
-  border: 1px solid var(--frontier-rule);
-  border-left: 3px solid var(--frontier-ink);
+  border-radius: 3px;
+  border: none;
   background-color: var(--frontier-raised);
-  box-shadow: none;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 2.5px 0 0 var(--frontier-yellow), var(--frontier-shadow-card);
 }
 :root[data-frontier] [data-user-message-bubble]::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: -3px;
-  width: 52px;
-  height: 3px;
-  background: var(--frontier-ink);
-  transform-origin: left center;
-  pointer-events: none;
+  content: none;
 }
 
-/* 正文链接：浅色 0.42em 黄底块（悬停铺满），深色 1.5px 黄细线 */
+/* 正文链接：浅色 0.42em 青->黄柔底块（悬停铺满酸黄），深色 1.5px 青->黄细线 */
 :root[data-frontier] [data-app-shell-main-surface] :is(p, li) a:not([class*="btn"]):not([role="button"]) {
   color: var(--frontier-ink);
   font-weight: 600;
   text-decoration: none;
-  background-image: linear-gradient(var(--frontier-yellow), var(--frontier-yellow));
+  background-image: linear-gradient(90deg, var(--frontier-cyan) 0%, var(--frontier-yellow) 100%);
   background-position: 0 100%;
   background-size: 100% 1.5px;
   background-repeat: no-repeat;
   padding: 0 2px;
 }
 :root[data-frontier][data-theme="light"] [data-app-shell-main-surface] :is(p, li) a:not([class*="btn"]):not([role="button"]) {
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--frontier-cyan) 28%, transparent) 0%, color-mix(in srgb, var(--frontier-yellow) 72%, transparent) 100%);
   background-size: 100% 0.42em;
 }
 :root[data-frontier] [data-app-shell-main-surface] :is(p, li) a:not([class*="btn"]):not([role="button"]):hover {
+  background-image: linear-gradient(var(--frontier-yellow), var(--frontier-yellow));
   background-size: 100% 100%;
   color: var(--frontier-mark);
 }
 
 :root[data-frontier] :is(pre, [data-composer-code-block], .bg-token-text-code-block-background) {
-  border-radius: 0;
-  border: 1px solid var(--frontier-rule);
-  border-top: 0;
+  border-radius: 3px;
+  border: none;
   background:
-    linear-gradient(90deg, var(--frontier-trace) 0 28px, var(--frontier-ink) 28px 100%) left top / 100% 2px no-repeat,
-    var(--frontier-hatch-soft) right 6px bottom 6px / 28px 8px no-repeat,
+    linear-gradient(90deg, var(--frontier-cyan) 0 42px, var(--frontier-rule) 42px 100%) left top / 100% 2px no-repeat,
+    var(--frontier-hatch-soft) right 8px bottom 6px / 26px 7px no-repeat,
     var(--frontier-code-bg);
-  box-shadow: none;
+  box-shadow: inset 0 0 0 1px var(--frontier-rule);
   font-family: var(--frontier-font-mono);
 }
 :root[data-frontier] :is(pre, [data-composer-code-block], .bg-token-text-code-block-background):hover {
   background:
-    linear-gradient(90deg, var(--frontier-trace) 0 64px, var(--frontier-ink) 64px 100%) left top / 100% 2px no-repeat,
-    var(--frontier-hatch) right 6px bottom 6px / 28px 8px no-repeat,
+    linear-gradient(90deg, var(--frontier-cyan) 0 88px, var(--frontier-rule-strong) 88px 100%) left top / 100% 2px no-repeat,
+    var(--frontier-hatch) right 8px bottom 6px / 26px 7px no-repeat,
     var(--frontier-code-bg);
 }
 
-/* ==================== 设置页与表单控件（修复 Switch 滑块对比度！） ==================== */
+/* ==================== 设置页与表单控件（无黑框下沉底槽 + 浮起实心滑块） ==================== */
 :root[data-frontier] [data-settings-panel] {
   background-color: var(--frontier-base);
 }
 :root[data-frontier] [data-settings-standard-rows] > * {
-  border-radius: 0;
+  border-radius: 2px;
   border-color: var(--frontier-rule);
 }
 
-/* 修复 Bug 3：开关开启 = 黄轨道 + 墨方块滑块 (16.3:1) */
+/* 开关：下沉底槽 + 实心浮起滑块（开启 = 酸黄轨道 + 深墨滑块） */
 :root[data-frontier] [role="switch"] {
-  border-radius: 0;
-  background-color: var(--frontier-chip-bg);
-  border: 1px solid var(--frontier-rule-strong);
+  border-radius: 2px;
+  background-color: var(--frontier-well);
+  border: none !important;
+  box-shadow: var(--frontier-shadow-well);
 }
 :root[data-frontier] [role="switch"][aria-checked="true"],
 :root[data-frontier] [role="switch"][data-state="checked"] {
   background-color: var(--frontier-yellow) !important;
-  border-color: var(--frontier-ink) !important;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / .08);
 }
 :root[data-frontier] [role="switch"] > * {
-  border-radius: 0 !important;
+  border-radius: 1.5px !important;
+  box-shadow: 0 1px 4px rgb(0 0 0 / .22);
 }
 :root[data-frontier] [role="switch"]:is([aria-checked="true"], [data-state="checked"]) > * {
   background-color: var(--frontier-mark) !important;
 }
 
 :root[data-frontier] :is([role="checkbox"], [role="radio"]) {
-  border-radius: 0;
-  border-color: var(--frontier-rule-strong);
+  border-radius: 2px;
+  border: none !important;
+  background-color: var(--frontier-well);
+  box-shadow: var(--frontier-shadow-well);
 }
 :root[data-frontier] :is([role="checkbox"], [role="radio"]):is([aria-checked="true"], [data-state="checked"]) {
-  background-color: var(--frontier-yellow);
-  border-color: var(--frontier-ink);
+  background-color: var(--frontier-yellow) !important;
+  box-shadow: var(--frontier-shadow-yellow);
   color: var(--frontier-mark);
 }
 
+/* 全局次要 / 线框 / 柔和按钮统一为无黑框悬浮块；危险按钮统一为无黑框左侧警示红块 */
+:root[data-frontier] :is(
+  button[data-variant="outline"],
+  button[data-variant="secondary"],
+  button[data-variant="soft"]
+):not([role="tab"], [data-composer-navigation-target], .bg-composer-primary, .bg-button-primary) {
+  border: none !important;
+  border-radius: 2px !important;
+  background-color: var(--frontier-raised);
+  box-shadow: var(--frontier-shadow-btn);
+  color: var(--frontier-ink);
+  transition: background-color 140ms var(--frontier-ease), box-shadow 140ms var(--frontier-ease), transform 80ms var(--frontier-snap);
+}
+:root[data-frontier] :is(
+  button[data-variant="outline"],
+  button[data-variant="secondary"],
+  button[data-variant="soft"]
+):not([role="tab"], [data-composer-navigation-target], .bg-composer-primary, .bg-button-primary):not(:disabled, [aria-disabled="true"]):is(:hover, :focus-visible) {
+  background-color: var(--frontier-hover);
+  box-shadow: var(--frontier-shadow-btn-hover);
+}
+:root[data-frontier] :is(
+  button[data-variant="outline"],
+  button[data-variant="secondary"],
+  button[data-variant="soft"]
+):not([role="tab"], [data-composer-navigation-target], .bg-composer-primary, .bg-button-primary):not(:disabled, [aria-disabled="true"]):active {
+  transform: scale(0.975);
+}
+
+/* 危险/删除按钮：无黑框柔和警示红块 + 左 3px 红锚条 + 悬停充能警示红 */
+:root[data-frontier] button[data-color="danger"]:not([role="menuitem"]) {
+  border: none !important;
+  border-radius: 2px !important;
+  background-color: color-mix(in srgb, var(--frontier-danger) 12%, var(--frontier-raised)) !important;
+  color: var(--frontier-danger) !important;
+  box-shadow: inset 3px 0 0 var(--frontier-danger), var(--frontier-shadow-btn);
+}
+:root[data-frontier] button[data-color="danger"]:not([role="menuitem"]):not(:disabled):is(:hover, :focus-visible) {
+  background-color: var(--frontier-danger) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--frontier-danger) 36%, transparent);
+}
+
+/* 弹窗 / 设置 / 搜索输入框：无泥黄/黑线硬框，改用下沉底槽 + 聚焦浮起酸黄微光 */
+:root[data-frontier] :is([role="dialog"], .codex-dialog, [data-settings-panel], [data-sidebar-navigation-root]) :is(
+  input:not([type="range"], [type="checkbox"], [type="radio"]),
+  textarea
+) {
+  border: none !important;
+  border-radius: 2px !important;
+  background-color: var(--frontier-well);
+  box-shadow: var(--frontier-shadow-well);
+  color: var(--frontier-ink);
+  transition: background-color 140ms var(--frontier-ease), box-shadow 140ms var(--frontier-ease);
+}
+:root[data-frontier] :is([role="dialog"], .codex-dialog, [data-settings-panel], [data-sidebar-navigation-root]) :is(
+  input:not([type="range"], [type="checkbox"], [type="radio"]),
+  textarea
+):focus {
+  background-color: var(--frontier-raised);
+  box-shadow: var(--frontier-shadow-btn), 0 0 0 1.5px var(--frontier-focus-ring) !important;
+  outline: none !important;
+}
+
 :root[data-frontier] [role="tooltip"] {
-  border-radius: 0;
-  border: 1px solid var(--frontier-ink);
+  border-radius: 2px;
+  border: none;
   background-color: var(--frontier-glass-tooltip);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   color: var(--frontier-tooltip-fg);
-  box-shadow: none;
+  box-shadow: 0 8px 24px rgb(0 0 0 / .26), inset 0 1px 0 rgb(255 255 255 / .10);
 }
 :root[data-frontier] [role="tooltip"] :is(span, p, kbd, svg) {
   color: inherit;
 }
 
 :root[data-frontier] .bg-codex-drop-prompt {
-  border-radius: 0;
-  border: 1px solid var(--frontier-ink);
+  border-radius: 3px;
+  border: none;
   background: var(--frontier-hatch-soft), var(--frontier-glass-surface);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  box-shadow: none;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--frontier-shadow-modal);
 }
 
-/* ==================== 弹窗、下拉菜单、浮层（退出期间保留外壳，确保收回动画完整丝滑不闪原版白框！） ==================== */
+/* ==================== 弹窗、下拉菜单、浮层（无黑框磨砂玻璃 + 环境大投影 + 顶角三色光学微标） ==================== */
 :root[data-frontier] :is([role="dialog"], .codex-dialog, [data-sonner-toast]) {
-  border: 1px solid var(--frontier-ink) !important;
-  border-radius: 0 !important;
+  border: none !important;
+  border-radius: 3px !important;
   background:
-    linear-gradient(90deg, var(--frontier-ink) 0 56px, transparent 56px) left top / 100% 4px no-repeat,
-    var(--frontier-hatch-soft) right top / 64px 14px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) 6px calc(100% - 6px) / 7px 1px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) 6px calc(100% - 6px) / 1px 7px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) calc(100% - 6px) calc(100% - 6px) / 7px 1px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) calc(100% - 6px) calc(100% - 6px) / 1px 7px no-repeat,
+    linear-gradient(90deg, var(--frontier-tri-a) 0 6px, var(--frontier-tri-b) 6px 12px, var(--frontier-tri-c) 12px 18px, transparent 18px 21px, var(--frontier-yellow) 21px 92px, transparent 92px) left top / 100% 3px no-repeat,
+    var(--frontier-hatch-soft) right top / 52px 12px no-repeat,
     var(--frontier-glass-surface);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  box-shadow: none;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--frontier-shadow-modal) !important;
 }
 
 :root[data-frontier] :is(
@@ -1953,20 +2155,19 @@
   .bg-codex-application-menu,
   [popover] > [data-anchor-positioning="native"]
 ) {
-  border: 1px solid var(--frontier-ink) !important;
-  border-radius: 0 !important;
+  border: none !important;
+  border-radius: 3px !important;
   background:
-    linear-gradient(90deg, var(--frontier-ink) 0 38px, transparent 38px) left top / 100% 3px no-repeat,
-    var(--frontier-hatch-soft) right top / 36px 9px no-repeat,
+    linear-gradient(90deg, var(--frontier-tri-a) 0 5px, var(--frontier-tri-b) 5px 10px, var(--frontier-tri-c) 10px 15px, transparent 15px 18px, var(--frontier-yellow) 18px 64px, transparent 64px) left top / 100% 2.5px no-repeat,
     var(--frontier-glass-surface);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  box-shadow: none;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--frontier-shadow-modal) !important;
 }
 
 :root[data-frontier] :is([role="menu"], [role="listbox"], [data-slot="popover-content"], [data-composer-floating-surface])
   :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"]) {
-  border-radius: 0;
+  border-radius: 2px;
 }
 :root[data-frontier] :is([role="menu"], [role="listbox"], [data-slot="popover-content"], [data-composer-floating-surface])
   :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"])
@@ -1989,11 +2190,11 @@
     :focus-visible
   ) {
   background:
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) left center / 4px 100% no-repeat,
+    linear-gradient(var(--frontier-yellow), var(--frontier-yellow)) left center / 3px 70% no-repeat,
     var(--frontier-hover);
 }
 
-/* ==================== 终末地实机风：模型与推理强度滑块弹窗（精准作用域，绝不误伤 ViewTrack 容器！） ==================== */
+/* ==================== 终末地实机无黑框风：模型与推理强度滑块弹窗 ==================== */
 :root[data-frontier] [class*="ModelPickerDropdownContent-"] {
   --color-accent: var(--frontier-yellow);
   --color-text-on-accent: var(--frontier-mark);
@@ -2007,53 +2208,50 @@
   border-bottom: 1px solid var(--frontier-rule);
 }
 
-/* 左右图标开关（⚡ 极速模式 / ↺ 重置默认）：终末地切角硬边方槽按键 */
+/* 左右图标开关（⚡ 极速模式 / ↺ 重置默认）：无黑框微切角悬浮方钮 */
 :root[data-frontier] [class*="ModelPickerDropdownContent-"] :is([class^="FastModeToggle-"], [class*=" FastModeToggle-"], [class^="ResetToDefault-"], [class*=" ResetToDefault-"]) {
   background: transparent !important;
-  border-radius: 0 !important;
+  border-radius: 2px !important;
 }
 :root[data-frontier] [class*="ModelPickerDropdownContent-"] :is([class*="FastModeToggleContent-"], [class*="ResetToDefaultContent-"]) {
   position: relative;
-  border-radius: 0 !important;
+  border-radius: 2px !important;
   width: 28px !important;
   height: 28px !important;
-  border: 1px solid var(--frontier-rule-strong);
+  border: none !important;
   background: var(--frontier-elevated);
+  box-shadow: var(--frontier-shadow-btn);
   color: var(--frontier-muted);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%);
-  transition: background-color 110ms var(--frontier-expo-out), border-color 110ms var(--frontier-expo-out), color 100ms var(--frontier-expo-out), transform 75ms var(--frontier-expo-out);
+  transition: background-color 110ms var(--frontier-expo-out), box-shadow 110ms var(--frontier-expo-out), color 100ms var(--frontier-expo-out), transform 75ms var(--frontier-expo-out);
 }
 :root[data-frontier] [class*="ModelPickerDropdownContent-"] :is([class^="FastModeToggle-"], [class*=" FastModeToggle-"], [class^="ResetToDefault-"], [class*=" ResetToDefault-"]):is(:hover, [data-highlighted], :focus-visible)
   :is([class*="FastModeToggleContent-"], [class*="ResetToDefaultContent-"]) {
-  border-color: var(--frontier-ink);
   background: var(--frontier-hover);
+  box-shadow: var(--frontier-shadow-btn-hover);
   color: var(--frontier-ink);
 }
 :root[data-frontier] [class*="ModelPickerDropdownContent-"] :is([class^="FastModeToggle-"], [class*=" FastModeToggle-"], [class^="ResetToDefault-"], [class*=" ResetToDefault-"]):active
   :is([class*="FastModeToggleContent-"], [class*="ResetToDefaultContent-"]) {
-  transform: translateY(1px) scale(0.95);
+  transform: scale(0.94);
 }
-/* 极速模式激活态：终末地过载亮黄实心键 + 墨黑闪电 */
+/* 极速模式激活态：无黑框亮黄实心悬浮键 + 墨黑闪电 */
 :root[data-frontier] [class*="ModelPickerDropdownContent-"] [class*="FastModeToggleContent-"][data-fast-mode-enabled="true"] {
   background: var(--frontier-yellow) !important;
-  border-color: var(--frontier-ink) !important;
+  box-shadow: var(--frontier-shadow-yellow) !important;
   color: var(--frontier-mark) !important;
 }
 
-/* 中央档位名（低/中/高/超高）+ 模型切换按钮：高反差宽体标牌，彻底清除发脏泥黄色 */
+/* 中央档位名（低/中/高/超高）+ 模型切换按钮 */
 :root[data-frontier] [class*="ModelPickerDropdownContent-"] :is([class^="ViewToggle-"], [class*=" ViewToggle-"]) {
-  border-radius: 0 !important;
+  border-radius: 2px !important;
   padding: 3px 10px !important;
   background: transparent !important;
-  transition: background-color 110ms var(--frontier-expo-out);
+  transition: background-color 110ms var(--frontier-expo-out), box-shadow 110ms var(--frontier-expo-out);
 }
 :root[data-frontier] [class*="ModelPickerDropdownContent-"] :is([class^="ViewToggle-"], [class*=" ViewToggle-"]):is(:hover, [data-highlighted], :focus-visible) {
-  background:
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) left top / 5px 1px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) left top / 1px 5px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) right bottom / 5px 1px no-repeat,
-    linear-gradient(var(--frontier-trace), var(--frontier-trace)) right bottom / 1px 5px no-repeat,
-    var(--frontier-hover) !important;
+  background: var(--frontier-hover) !important;
+  box-shadow: var(--frontier-shadow-btn) !important;
 }
 :root[data-frontier] [class*="ModelPickerDropdownContent-"] [class*="ViewToggleEffortLabel-"] {
   font-family: var(--frontier-font-ui) !important;
@@ -2091,96 +2289,91 @@
 :root[data-frontier] [class*="ModelPickerDropdownContent-"] [class*="SliderKeyboardControl-"],
 :root[data-frontier] [class*="ModelPickerDropdownContent-"] [class*="SimpleView-"] {
   background: transparent !important;
-  border-radius: 0 !important;
+  border-radius: 2px !important;
 }
 
-/* 滑块导轨（严格限定在 SliderKeyboardControl 内部 + 精确 Track- 词边界，绝不匹配外层 ViewTrack！） */
+/* 滑块导轨：无黑框下沉槽 + 极淡工程标尺刻度 */
 :root[data-frontier] [class*="SliderKeyboardControl-"] :is([class^="Track-"], [class*=" Track-"]) {
-  height: 22px !important;
-  border-radius: 0 !important;
-  border: 1px solid var(--frontier-rule-strong) !important;
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--frontier-ink) 8%, transparent) !important;
+  height: 18px !important;
+  border-radius: 2px !important;
+  border: none !important;
+  box-shadow: var(--frontier-shadow-well) !important;
   background:
-    repeating-linear-gradient(90deg, color-mix(in srgb, var(--frontier-ink) 10%, transparent) 0 1px, transparent 1px 8px) left bottom / 100% 6px no-repeat,
-    var(--frontier-code-bg) !important;
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--frontier-ink) 9%, transparent) 0 1px, transparent 1px 8px) left bottom / 100% 5px no-repeat,
+    var(--frontier-well) !important;
   overflow: hidden !important;
 }
 :root[data-frontier][data-theme="light"] [class*="SliderKeyboardControl-"] :is([class^="Track-"], [class*=" Track-"]) {
-  border-color: var(--frontier-ink) !important;
   background:
-    repeating-linear-gradient(90deg, rgb(22 22 22 / .11) 0 1px, transparent 1px 8px) left bottom / 100% 6px no-repeat,
-    #e5e5e0 !important;
+    repeating-linear-gradient(90deg, rgb(24 28 36 / .09) 0 1px, transparent 1px 8px) left bottom / 100% 5px no-repeat,
+    var(--frontier-well) !important;
 }
 
-/* 滑块已选充能带：纯信号黄 #FFFA00 + 机械防滑斜纹 + 硬直角（干掉泥巴棕！） */
+/* 滑块已选充能带：协议青 -> 信号黄能量渐变 + 极微斜纹 */
 :root[data-frontier] [class*="SliderKeyboardControl-"] :is([class^="Range-"], [class*=" Range-"]) {
-  border-radius: 0 !important;
+  border-radius: 2px 0 0 2px !important;
   background-color: var(--frontier-yellow) !important;
   background-image:
-    repeating-linear-gradient(-45deg, transparent 0 5px, rgb(22 22 22 / .11) 5px 6.5px),
-    linear-gradient(180deg, rgb(22 22 22 / .16) 0 1px, transparent 1px calc(100% - 2px), #161616 calc(100% - 2px) 100%) !important;
+    var(--frontier-hatch-on-yellow),
+    linear-gradient(90deg, var(--frontier-cyan) 0%, color-mix(in srgb, var(--frontier-cyan) 45%, var(--frontier-yellow)) 38%, var(--frontier-yellow) 100%) !important;
 }
 
-/* 档位刻度节点：由 4px 圆点改为硬边工业卡齿刻度条（3px × 10px） */
+/* 档位刻度节点：精工微刻度条 */
 :root[data-frontier] [class*="SliderKeyboardControl-"] :is([class^="Tick-"], [class*=" Tick-"]) {
-  width: 3px !important;
-  height: 10px !important;
-  border-radius: 0 !important;
+  width: 2.5px !important;
+  height: 9px !important;
+  border-radius: 1px !important;
 }
 :root[data-frontier] [class*="SliderKeyboardControl-"] :is([class^="Tick-"], [class*=" Tick-"])[data-selected="true"] {
-  color: rgb(22 22 22 / .72) !important;
+  color: rgb(22 24 28 / .58) !important;
 }
 :root[data-frontier] [class*="SliderKeyboardControl-"] :is([class^="Tick-"], [class*=" Tick-"])[data-selected="false"] {
-  color: color-mix(in srgb, var(--frontier-ink) 38%, transparent) !important;
+  color: color-mix(in srgb, var(--frontier-ink) 28%, transparent) !important;
 }
 :root[data-frontier] [class*="SliderKeyboardControl-"] :is([class^="Root-"], [class*=" Root-"])[data-pointer-down="false"] :is([class^="Tick-"], [class*=" Tick-"]):hover {
-  transform: translate(-50%, -50%) scaleY(1.45) scaleX(1.35) !important;
+  transform: translate(-50%, -50%) scaleY(1.35) scaleX(1.25) !important;
   color: var(--frontier-ink) !important;
 }
 
-/* 滑块机械推杆（保留 28×28 热区不变，视觉改造为终末地切角硬墨推子 + 中心信号黄准线！） */
+/* 滑块机械推杆：无黑框悬浮白/深块 + 底部酸黄精工校准线 + 柔和阴影 */
 :root[data-frontier] [class*="SliderKeyboardControl-"] :is([class^="ThumbInput-"], [class*=" ThumbInput-"]) {
-  border-radius: 0 !important;
+  border-radius: 2px !important;
 }
 :root[data-frontier] [class*="SliderKeyboardControl-"] :is([class^="Thumb-"], [class*=" Thumb-"]) {
   inset: 0 5px !important;
-  border-radius: 0 !important;
-  border: 1.5px solid #161616 !important;
-  background:
-    linear-gradient(90deg, transparent calc(50% - 1px), var(--frontier-yellow) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) center center / 100% 62% no-repeat,
-    linear-gradient(90deg, transparent 2px, rgb(255 255 255 / .22) 2px 3px, transparent 3px calc(100% - 3px), rgb(255 255 255 / .22) calc(100% - 3px) calc(100% - 2px), transparent calc(100% - 2px)) center center / 100% 42% no-repeat,
-    #161616 !important;
-  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
-  box-shadow: none !important;
-  transition: transform 110ms var(--frontier-expo-out), border-color 110ms var(--frontier-expo-out), background-color 110ms var(--frontier-expo-out);
+  border-radius: 2px !important;
+  border: none !important;
+  background: var(--frontier-raised) !important;
+  clip-path: none;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .28), inset 0 -2.5px 0 var(--frontier-yellow), inset 0 1px 0 rgb(255 255 255 / .35) !important;
+  transition: transform 110ms var(--frontier-expo-out), box-shadow 110ms var(--frontier-expo-out), background-color 110ms var(--frontier-expo-out);
 }
 :root[data-frontier][data-theme="dark"] [class*="SliderKeyboardControl-"] :is([class^="Thumb-"], [class*=" Thumb-"]) {
-  border-color: var(--frontier-yellow) !important;
+  background: #f2f4f8 !important;
+  box-shadow: 0 2px 10px rgb(0 0 0 / .50), inset 0 -2.5px 0 var(--frontier-yellow) !important;
 }
 :root[data-frontier] [class*="SliderKeyboardControl-"] :is([class^="ThumbInput-"], [class*=" ThumbInput-"]):is(:hover, :focus-visible) :is([class^="Thumb-"], [class*=" Thumb-"]),
 :root[data-frontier] [class*="SliderKeyboardControl-"] :is([class^="Root-"], [class*=" Root-"])[data-dragging="true"] :is([class^="Thumb-"], [class*=" Thumb-"]) {
-  border-color: var(--frontier-yellow) !important;
+  box-shadow: 0 3px 12px rgb(0 0 0 / .34), inset 0 -3px 0 var(--frontier-yellow) !important;
   transform: scale(1.06, 1.08);
 }
 :root[data-frontier] [class*="SliderKeyboardControl-"] :is([class^="Root-"], [class*=" Root-"])[data-keyboard-focused="true"] :is([class^="Thumb-"], [class*=" Thumb-"]) {
-  outline: 2px solid var(--frontier-trace) !important;
-  outline-offset: 1px !important;
+  outline: 2px solid var(--frontier-yellow) !important;
+  outline-offset: 2px !important;
 }
 
-/* 设置页普通 Range 滑块同步去圆球、改切角工业推块 */
+/* 设置页普通 Range 滑块同步去黑框，改无框悬浮精工滑块 */
 :root[data-frontier] input[type="range"]::-webkit-slider-thumb {
-  border-radius: 0 !important;
+  border-radius: 2px !important;
   width: 14px !important;
-  height: 22px !important;
-  border: 1.5px solid var(--frontier-ink) !important;
-  background:
-    linear-gradient(90deg, transparent calc(50% - 1px), var(--frontier-yellow) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) center center / 100% 60% no-repeat,
-    #161616 !important;
-  clip-path: polygon(3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 3px);
-  box-shadow: none !important;
+  height: 20px !important;
+  border: none !important;
+  background: var(--frontier-raised) !important;
+  clip-path: none;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .26), inset 0 -2.5px 0 var(--frontier-yellow) !important;
 }
 
-/* ==================== 贴角轻量提示条（三段式实机任务横幅：左旗通电 -> 面板展开 -> 底部倒计时细线） ==================== */
+/* ==================== 贴角轻量提示条（无黑框磨砂暗玻璃 + 柔和投影 + 左酸黄条） ==================== */
 #frontier-toast {
   position: fixed;
   left: 18px;
@@ -2190,15 +2383,15 @@
   display: flex;
   align-items: stretch;
   overflow: hidden;
+  border-radius: 2px;
   background:
-    repeating-linear-gradient(-45deg, transparent 0 4px, rgb(255 255 255 / .12) 4px 5.5px) right 6px center / 16px 68% no-repeat,
-    rgb(22 22 22 / .94);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  color: #ededed;
-  border-top: 1px solid #353535;
-  border-right: 1px solid #353535;
-  border-bottom: 1px solid #353535;
+    repeating-linear-gradient(-45deg, transparent 0 4px, rgb(255 255 255 / .08) 4px 5.5px) right 6px center / 16px 68% no-repeat,
+    rgb(20 23 29 / .92);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #f2f4f8;
+  border: none;
+  box-shadow: 0 12px 32px rgb(0 0 0 / .34), inset 0 1px 0 rgb(255 255 255 / .10);
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
@@ -2206,7 +2399,7 @@
 #frontier-toast .ef-toast-flag {
   width: 6px;
   flex-shrink: 0;
-  background: var(--frontier-yellow);
+  background: linear-gradient(180deg, var(--frontier-tri-a) 0 4px, var(--frontier-tri-b) 4px 8px, var(--frontier-tri-c) 8px 12px, transparent 12px 13px, var(--frontier-yellow) 13px 100%);
 }
 #frontier-toast .ef-toast-body {
   display: inline-flex;
@@ -2406,35 +2599,38 @@
       button[data-composer-navigation-target="reasoning"],
       button[data-composer-navigation-target="permissions"],
       [data-composer-trailing-picker] button,
+      [data-composer-trailing-controls] button,
       [data-composer-model-picker] button,
       button[data-color="warning"],
       button:not(.bg-composer-primary, .bg-button-primary, [data-variant="primary"], .native-only-primary)
     ) {
-    transition: background-color 180ms var(--frontier-ease), border-color 180ms var(--frontier-ease), color 160ms var(--frontier-ease), transform 110ms var(--frontier-snap);
+    transition: background-color 150ms var(--frontier-ease), box-shadow 160ms var(--frontier-ease), color 140ms var(--frontier-ease), transform 90ms var(--frontier-snap);
   }
 
-  /* 5. 项目行 & 输入框：顶边粗墨页签按 endfield-ui mech 顺滑伸开 (320–360ms mech) */
+  /* 5. 项目行 & 输入框：顶边酸黄校准条与柔和投影平滑过渡 */
   :root[data-frontier]:not([data-reduced-motion="true"], [data-frontier-hidden])
     [data-sidebar-navigation-root] [data-app-action-sidebar-project-row] {
-    transition: background-color 180ms var(--frontier-ease), border-color 200ms var(--frontier-ease);
+    transition: background-color 150ms var(--frontier-ease), box-shadow 180ms var(--frontier-ease);
   }
   :root[data-frontier]:not([data-reduced-motion="true"], [data-frontier-hidden])
     [data-sidebar-navigation-root] [data-app-action-sidebar-project-row]::before {
-    transition: transform 320ms var(--frontier-mech), background-color 200ms var(--frontier-ease);
+    transition: transform 280ms var(--frontier-mech), opacity 180ms var(--frontier-ease);
   }
   :root[data-frontier]:not([data-reduced-motion="true"], [data-frontier-hidden])
     [data-codex-composer-root] :is(
-      [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"]),
-      [data-composer-utility-bar-variant="home"] [data-composer-body]
+      [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"], [data-composer-placement="home"]),
+      [data-composer-utility-bar-variant="home"] [data-composer-body],
+      [data-composer-placement="home"] [data-composer-body]
     ) {
-    transition: border-color 200ms var(--frontier-ease);
+    transition: box-shadow 180ms var(--frontier-ease);
   }
   :root[data-frontier]:not([data-reduced-motion="true"], [data-frontier-hidden])
     [data-codex-composer-root] :is(
-      [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"]),
-      [data-composer-utility-bar-variant="home"] [data-composer-body]
+      [data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"], [data-composer-placement="home"]),
+      [data-composer-utility-bar-variant="home"] [data-composer-body],
+      [data-composer-placement="home"] [data-composer-body]
     )::before {
-    transition: clip-path 360ms var(--frontier-mech);
+    transition: clip-path 320ms var(--frontier-mech);
     will-change: clip-path;
   }
 
@@ -2657,6 +2853,10 @@
 @keyframes frontier-tri-sweep {
   from { transform: scaleX(0); opacity: .65; }
   to   { transform: scaleX(1); opacity: 1; }
+}
+@keyframes frontier-tri-flow {
+  from { background-position: 0% 0; }
+  to   { background-position: 200% 0; }
 }
 @keyframes frontier-btn-edge {
   0%   { transform: translateX(0); opacity: 1; }

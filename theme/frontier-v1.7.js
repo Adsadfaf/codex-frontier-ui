@@ -6,7 +6,7 @@ function applyFrontier() {
   style.id = 'frontier-codex-theme';
   style.textContent = FRONTIER_STYLES;
   root.append(style);
-  root.setAttribute('data-frontier', '1.9.11');
+  root.setAttribute('data-frontier', '2.3.1');
 
   const activeAttribute = 'data-app-action-sidebar-thread-active';
   const pageSelector = '[data-app-shell-main-surface]:not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *)';
@@ -487,7 +487,7 @@ function applyFrontier() {
     }
 
     const host =
-      active.closest('[data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"])') ||
+      active.closest('[data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"], [data-composer-placement="home"])') ||
       active.closest('[data-composer-body]') ||
       active.closest('[data-codex-composer-root]');
     if (!host) {
@@ -638,7 +638,7 @@ function applyFrontier() {
       roots[roots.length - 1];
 
     const hostCandidates = [
-      chosenRoot.querySelector('[data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"])'),
+      chosenRoot.querySelector('[data-composer-surface-variant]:not([data-composer-utility-bar-variant="home"], [data-composer-placement="home"])'),
       chosenRoot.querySelector('[data-composer-body]'),
       chosenRoot.querySelector('[data-composer-surface-variant]'),
       chosenRoot
@@ -655,6 +655,10 @@ function applyFrontier() {
       telemetryEl = document.createElement('div');
       telemetryEl.id = 'frontier-composer-telemetry';
       telemetryEl.setAttribute('aria-hidden', 'true');
+      const tri = document.createElement('span');
+      tri.className = 'ef-tel-tri';
+      tri.setAttribute('aria-hidden', 'true');
+      tri.append(document.createElement('i'), document.createElement('i'), document.createElement('i'));
       const chr = document.createElement('span');
       chr.className = 'ef-tel-chr';
       chr.textContent = '0000 CHR';
@@ -668,7 +672,7 @@ function applyFrontier() {
       lbl.className = 'ef-tel-label';
       lbl.textContent = 'READY';
       st.append(dots, lbl);
-      telemetryEl.append(chr, st);
+      telemetryEl.append(tri, chr, st);
     }
     if (getComputedStyle(composerHost).position === 'static') {
       composerHost.style.position = 'relative';
@@ -701,7 +705,14 @@ function applyFrontier() {
     const chrEl = el.querySelector('.ef-tel-chr');
     const stEl = el.querySelector('.ef-tel-label') || el.querySelector('.ef-tel-state');
     const chrText = String(Math.min(9999, count)).padStart(4, '0') + ' CHR';
-    if (chrEl.textContent !== chrText) chrEl.textContent = chrText;
+    if (chrEl.textContent !== chrText) {
+      chrEl.textContent = chrText;
+      if (fastTyping && !motionOff()) {
+        el.classList.add('is-typing');
+        clearTimeout(el._typingTimer);
+        el._typingTimer = setTimeout(() => el.classList.remove('is-typing'), 260);
+      }
+    }
 
     if (wasRunning && !document.hidden) {
       el.classList.add('is-running');
@@ -755,14 +766,19 @@ function applyFrontier() {
       brief = document.createElement('div');
       brief.id = 'frontier-standby-brief';
       brief.setAttribute('aria-hidden', 'true');
+      const hero = document.createElement('div');
+      hero.className = 'ef-sb-hero';
+      hero.textContent = 'VALLEY-IV // OUTPOST';
       const ruler = document.createElement('div');
       ruler.className = 'ef-sb-ruler';
       const meta = document.createElement('div');
       meta.className = 'ef-sb-meta';
-      brief.append(ruler, meta);
+      brief.append(hero, ruler, meta);
       page.append(brief);
     }
-    const text = formatTodayDot() + ' │ ' + String(threadCount).padStart(2, '0') + ' THREADS │ STANDBY';
+    const nowD = new Date();
+    const hhmm = String(nowD.getHours()).padStart(2, '0') + ':' + String(nowD.getMinutes()).padStart(2, '0');
+    const text = formatTodayDot() + ' ' + hhmm + ' │ ' + String(threadCount).padStart(2, '0') + ' THREADS │ PROTOCOL STANDBY';
     const metaEl = brief.querySelector('.ef-sb-meta');
     if (metaEl.textContent !== text) metaEl.textContent = text;
     brief.classList.add('is-visible');
