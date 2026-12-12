@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CODEX · 前沿工控 v2.3.1 — 四号谷地哑光基建主题宣传片</title>
+<style>
+  :root {
+    --bg: #111312;
+    --panel: #1a1d1c;
+    --surface: #232725;
+    --ink: #eceee9;
+    --muted: #939b95;
+    --yellow: #f5e614;
+    --teal: #4bb8b0;
+    --amber: #e8923a;
+    --green: #46c48a;
+    --tri-a: #e03e8c;
+    --tri-c: #2cc78e;
+    --font-ui: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+    --font-body: 'Microsoft YaHei UI', 'PingFang SC', 'Segoe UI', sans-serif;
+    --font-mono: 'Cascadia Mono', 'Consolas', monospace;
+  }
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .player-shell {
+    width: 100%;
+    max-width: 1120px;
+    background: var(--panel);
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 24px 68px rgba(0,0,0,0.58), inset 0 1px 0 rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .player-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--tri-a) 0 33.3%, var(--yellow) 33.3% 66.6%, var(--tri-c) 66.6% 100%);
+    z-index: 10;
+  }
+  .player-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px 10px;
+    background: #161817;
+    box-shadow: inset 0 -1px 0 rgba(236,238,233,0.07);
+  }
+  .head-left { display: flex; align-items: center; gap: 10px; }
+  .head-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    padding: 2px 7px;
+    border-radius: 2px;
+    background: var(--yellow);
+    color: #171918;
+  }
+  .head-title { font-size: 14px; font-weight: 800; letter-spacing: 0.04em; }
+  .head-meta { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #141615;
+    overflow: hidden;
+  }
+  canvas#promoCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .rec-pill {
+    display: none;
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: rgba(20, 22, 21, 0.88);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: #ff6b5e;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+  }
+  .rec-pill.on { display: inline-flex; }
+  .rec-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff5a4a; animation: blink 0.8s infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.2;} }
+
+  /* Controls */
+  .controls {
+    padding: 12px 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #161817;
+  }
+  .timeline-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .time-readout {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    min-width: 96px;
+    font-variant-numeric: tabular-nums;
+  }
+  .scrub {
+    flex: 1;
+    height: 6px;
+    -webkit-appearance: none;
+    appearance: none;
+    background: #2b2f2d;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+  }
+  .scrub::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 16px;
+    border-radius: 1.5px;
+    background: var(--yellow);
+    cursor: ew-resize;
+  }
+
+  .btn-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .btn-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .btn {
+    border: none;
+    border-radius: 2px;
+    padding: 7px 14px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.08);
+    transition: background 110ms ease, color 110ms ease, transform 70ms ease;
+  }
+  .btn:hover { background: #313634; }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary {
+    background: var(--yellow);
+    color: #171918;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%);
+  }
+  .btn.primary:hover { background: #faef48; }
+  .btn.teal {
+    background: rgba(75, 184, 176, 0.16);
+    color: var(--teal);
+    box-shadow: inset 3px 0 0 var(--teal), 0 2px 8px rgba(0,0,0,0.24);
+  }
+  .btn.teal:hover { background: var(--teal); color: #141615; }
+  .btn.scene {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 5px 9px;
+    color: var(--muted);
+  }
+  .btn.scene.active {
+    background: #eceee9;
+    color: #171918;
+  }
+  .status-line {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+  <div class="player-shell">
+    <div class="player-head">
+      <div class="head-left">
+        <span class="head-badge">OFFICIAL PV // 1080P 60FPS</span>
+        <span class="head-title">CODEX · 前沿工控 v2.3.1 — 四号谷地哑光基建主题宣传片</span>
+      </div>
+      <span class="head-meta">VALLEY-IV MATTE INDUSTRIAL · 26.5s · SYNTH AUDIO + WEBM EXPORT</span>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="promoCanvas" width="1920" height="1080"></canvas>
+      <div class="rec-pill" id="recPill"><span class="rec-dot"></span><span id="recText">REC 1080P WEBM...</span></div>
+    </div>
+
+    <div class="controls">
+      <div class="timeline-row">
+        <span class="time-readout" id="timeReadout">00.0s / 26.5s</span>
+        <input class="scrub" id="scrub" type="range" min="0" max="26500" value="0" step="16" />
+      </div>
+
+      <div class="btn-bar">
+        <div class="btn-group">
+          <button class="btn primary" id="btnPlay" onclick="togglePlay()">❚❚ 暂停</button>
+          <button class="btn" onclick="replay()">↺ 重播</button>
+          <button class="btn" id="btnMute" onclick="toggleAudio()">🔊 开启工业配乐</button>
+          <button class="btn teal" id="btnExport" onclick="exportVideo()">⬇ 一键录制导出 1080P (.webm)</button>
+        </div>
+        <div class="btn-group" id="sceneBtns">
+          <button class="btn scene active" onclick="jumpTo(0)">01 唤醒</button>
+          <button class="btn scene" onclick="jumpTo(4.2)">02 去黑框</button>
+          <button class="btn scene" onclick="jumpTo(8.8)">03 输入框特写</button>
+          <button class="btn scene" onclick="jumpTo(14.2)">04 五阶配色</button>
+          <button class="btn scene" onclick="jumpTo(18.6)">05 流光与Diff</button>
+          <button class="btn scene" onclick="jumpTo(22.6)">06 落版</button>
+        </div>
+      </div>
+
+      <div class="status-line">
+        <span id="sceneCaption">SCENE 01 // BOOT &amp; VALLEY-IV CALIBRATION</span>
+        <span>TIP: 点击「开启工业配乐」可同步听见节奏低音与快门音效；点击「一键录制导出」自动从头录完整 1080P 视频文件</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const W = 1920, H = 1080;
+  const DURATION = 26.5;
+  const canvas = document.getElementById('promoCanvas');
+  const ctx = canvas.getContext('2d');
+  const scrub = document.getElementById('scrub');
+  const timeReadout = document.getElementById('timeReadout');
+  const sceneCaption = document.getElementById('sceneCaption');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnMute = document.getElementById('btnMute');
+  const btnExport = document.getElementById('btnExport');
+  const recPill = document.getElementById('recPill');
+  const recText = document.getElementById('recText');
+  const sceneButtons = [...document.querySelectorAll('#sceneBtns .btn.scene')];
+
+  /* Exact v2.3.1 Valley-IV Matte Industrial Palette */
+  const C = {
+    darkRail: '#141615',
+    darkBase: '#1a1c1b',
+    darkRaised: '#232625',
+    darkComp: '#252827',
+    darkElev: '#2c302e',
+    darkInk: '#eceee9',
+    darkMuted: '#9fa6a0',
+
+    lightRail: '#dcdfda',
+    lightBase: '#e6e8e4',
+    lightRaised: '#f5f6f3',
+    lightComp: '#f7f8f5',
+    lightElev: '#eaede8',
+    lightInk: '#1e211f',
+    lightMuted: '#5a605c',
+
+    yellow: '#f5e614',
+    yellowLight: '#f2dc00',
+    teal: '#4bb8b0',
+    tealLight: '#237d78',
+    amber: '#e8923a',
+    amberLight: '#c65d14',
+    green: '#46c48a',
+    greenLight: '#248258',
+    red: '#e86254',
+    triA: '#e03e8c',
+    triB: '#f5e614',
+    triC: '#2cc78e',
+    whiteLead: '#f2f4f0'
+  };
+
+  const FONT_UI = '"Bahnschrift", "DIN Alternate", "Segoe UI", "Microsoft YaHei UI", sans-serif';
+  const FONT_ZH = '"Microsoft YaHei UI", "PingFang SC", "Segoe UI", sans-serif';
+  const FONT_MONO = '"Cascadia Mono", "Consolas", monospace';
+
+  /* Easing helpers (Endfield crisp expo-out / mech snap) */
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeOutExpo = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
+  const easeMech = (t) => {
+    t = clamp(t);
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  };
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+
+  /* ==========================================================================
+     WEBAUDIO SYNTHESIZED INDUSTRIAL SOUNDTRACK & FOLEY SFX
+     ========================================================================== */
+  let audioEnabled = false;
+  let audioCtx = null;
+  let masterGain = null;
+  let audioDest = null;
+  let lastBeatIdx = -1;
+  let triggeredCues = new Set();
+
+  function initAudio() {
+    if (audioCtx) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = new AC();
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.72;
+    masterGain.connect(audioCtx.destination);
+    audioDest = audioCtx.createMediaStreamDestination();
+    masterGain.connect(audioDest);
+  }
+
+  function playKick(strength = 1) {
+    if (!audioEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(118, now);
+    osc.frequency.exponentialRampToValueAtTime(36, now + 0.14);
+    g.gain.setValueAtTime(0.32 * strength, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(now); osc.stop(now + 0.2);
+  }
+
+  function playTick(pitch = 1600, vol = 0.04) {
+    if (!audioEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(pitch, now);
+    osc.frequency.exponentialRampToValueAtTime(pitch * 0.5, now + 0.025);
+    g.gain.setValueAtTime(vol, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+    osc.connect(g); g.connect(masterGain);
+    osc.start(now); osc.stop(now + 0.035);
+  }
+
+  function playBassNote(freq, dur = 0.24) {
+    if (!audioEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const flt = audioCtx.createBiquadFilter();
+    const g = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(freq, now);
+    flt.type = 'lowpass';
+    flt.frequency.setValueAtTime(420, now);
+    flt.frequency.exponentialRampToValueAtTime(140, now + dur);
+    g.gain.setValueAtTime(0.11, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+    osc.connect(flt); flt.connect(g); g.connect(masterGain);
+    osc.start(now); osc.stop(now + dur + 0.02);
+  }
+
+  function playShutterWhoosh() {
+    if (!audioEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const len = Math.floor(audioCtx.sampleRate * 0.28);
+    const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const flt = audioCtx.createBiquadFilter();
+    flt.type = 'bandpass';
+    flt.frequency.setValueAtTime(400, now);
+    flt.frequency.exponentialRampToValueAtTime(2800, now + 0.14);
+    flt.frequency.exponentialRampToValueAtTime(600, now + 0.27);
+    flt.Q.value = 1.8;
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(0.24, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+    src.connect(flt); flt.connect(g); g.connect(masterGain);
+    src.start(now);
+  }
+
+  function playConfirmChime() {
+    if (!audioEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    [523.25, 659.25, 783.99].forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, now + idx * 0.045);
+      g.gain.setValueAtTime(0.07, now + idx * 0.045);
+      g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.22);
+      osc.connect(g); g.connect(masterGain);
+      osc.start(now + idx * 0.045); osc.stop(now + idx * 0.045 + 0.24);
+    });
+  }
+
+  const bassSeq = [55, 55, 65.41, 55, 73.42, 55, 82.41, 65.41];
+  function driveAudio(t) {
+    if (!audioEnabled || !audioCtx) return;
+    const step = Math.floor(t / 0.254); // ~118 BPM eighth-note grid
+    if (step !== lastBeatIdx) {
+      lastBeatIdx = step;
+      if (step % 2 === 0 && t < 25.2) playKick(t > 22.6 ? 0.5 : 0.85);
+      if (step % 2 === 1 && t > 1.0 && t < 24.5) playTick(1950, 0.032);
+      if (t > 1.2 && t < 24.5) playBassNote(bassSeq[step % bassSeq.length], 0.22);
+    }
+    const cues = [
+      [0.1, 'boot', () => playConfirmChime()],
+      [5.5, 'shutter1', () => playShutterWhoosh()],
+      [9.4, 'charge', () => playTick(1200, 0.08)],
+      [13.0, 'send', () => playConfirmChime()],
+      [16.3, 'shutter2', () => playShutterWhoosh()],
+      [20.4, 'toast', () => playConfirmChime()],
+      [22.6, 'finale', () => { playShutterWhoosh(); playKick(1.2); }]
+    ];
+    for (const [ct, id, fn] of cues) {
+      if (t >= ct && !triggeredCues.has(id)) {
+        triggeredCues.add(id);
+        fn();
+      }
+    }
+  }
+
+  /* ==========================================================================
+     PRIMITIVE DRAWING HELPERS
+     ========================================================================== */
+  function roundRectPath(x, y, w, h, r = 4) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function chamferRectPath(x, y, w, h, cut = 10) {
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x + w, y);
+    ctx.lineTo(x + w, y + h - cut);
+    ctx.lineTo(x + w - cut, y + h);
+    ctx.lineTo(x, y + h);
+    ctx.closePath();
+  }
+
+  function drawMatteBackdrop(isLight, t, gridAlpha = 1) {
+    ctx.fillStyle = isLight ? C.lightBase : C.darkBase;
+    ctx.fillRect(0, 0, W, H);
+
+    /* Subtle Valley-IV surveying grid (ZERO glare!) */
+    ctx.save();
+    ctx.strokeStyle = isLight
+      ? `rgba(28,32,29,${(0.036 * gridAlpha).toFixed(3)})`
+      : `rgba(236,238,233,${(0.032 * gridAlpha).toFixed(3)})`;
+    ctx.lineWidth = 1;
+    const step = 64;
+    const ox = (t * 8) % step;
+    for (let x = -step + ox; x < W + step; x += step) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += step) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    /* Valley-IV Topographic contour lines */
+    ctx.strokeStyle = isLight ? 'rgba(28,32,29,0.065)' : 'rgba(236,238,233,0.06)';
+    ctx.lineWidth = 1.6;
+    for (let k = 0; k < 4; k++) {
+      ctx.beginPath();
+      const baseY = 170 + k * 64 + Math.sin(t * 0.4 + k) * 6;
+      ctx.moveTo(-40, baseY);
+      ctx.bezierCurveTo(460, baseY - 120, 960, baseY + 140, 1480, baseY - 60);
+      ctx.bezierCurveTo(1680, baseY - 110, 1820, baseY - 20, 1980, baseY - 50);
+      ctx.stroke();
+    }
+    for (let k = 0; k < 3; k++) {
+      ctx.beginPath();
+      const baseY = 760 + k * 56;
+      ctx.moveTo(-40, baseY + 40);
+      ctx.bezierCurveTo(520, baseY - 90, 1180, baseY + 110, 1960, baseY - 40);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function drawTopTriBar(progress = 1, t = 0) {
+    const w = W * clamp(progress);
+    const g = ctx.createLinearGradient(0, 0, W, 0);
+    g.addColorStop(0, C.triA);
+    g.addColorStop(0.333, C.triA);
+    g.addColorStop(0.334, C.triB);
+    g.addColorStop(0.666, C.triB);
+    g.addColorStop(0.667, C.triC);
+    g.addColorStop(1, C.triC);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, 5);
+  }
+
+  function drawShutterBlade(p) {
+    if (p <= 0 || p >= 1) return;
+    const x = lerp(-240, W + 260, easeMech(p));
+    ctx.save();
+    ctx.transform(1, 0, -0.22, 1, x, 0);
+    const grad = ctx.createLinearGradient(-120, 0, 40, 0);
+    grad.addColorStop(0, 'rgba(0,0,0,0)');
+    grad.addColorStop(0.65, 'rgba(20,22,21,0.38)');
+    grad.addColorStop(1, 'rgba(20,22,21,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(-140, 0, 180, H);
+
+    ctx.fillStyle = C.triA; ctx.fillRect(-10, 0, 6, H);
+    ctx.fillStyle = C.triB; ctx.fillRect(-4, 0, 12, H);
+    ctx.fillStyle = C.triC; ctx.fillRect(8, 0, 6, H);
+    ctx.restore();
+  }
+
+  function drawTriMicroMark(x, y, segW = 10, h = 4) {
+    ctx.fillStyle = C.triA; ctx.fillRect(x, y, segW, h);
+    ctx.fillStyle = C.triB; ctx.fillRect(x + segW, y, segW, h);
+    ctx.fillStyle = C.triC; ctx.fillRect(x + segW * 2, y, segW, h);
+  }
+
+  /* Reusable Codex Workspace Render (used in Scene 2 & Scene 4 Light/Dark split) */
+  function drawCodexWorkspace(isLight, x, y, w, h, t, styleMode = 'v231') {
+    ctx.save();
+    roundRectPath(x, y, w, h, 6);
+    ctx.clip();
+
+    const base = isLight ? C.lightBase : C.darkBase;
+    const rail = isLight ? C.lightRail : C.darkRail;
+    const raised = isLight ? C.lightRaised : C.darkRaised;
+    const comp = isLight ? C.lightComp : C.darkComp;
+    const ink = isLight ? C.lightInk : C.darkInk;
+    const muted = isLight ? C.lightMuted : C.darkMuted;
+    const yellow = isLight ? C.yellowLight : C.yellow;
+    const teal = isLight ? C.tealLight : C.teal;
+    const amber = isLight ? C.amberLight : C.amber;
+
+    ctx.fillStyle = base;
+    ctx.fillRect(x, y, w, h);
+
+    /* Titlebar */
+    ctx.fillStyle = '#161817';
+    ctx.fillRect(x, y, w, 46);
+    if (styleMode === 'v231') {
+      const g = ctx.createLinearGradient(x, y, x + w, y);
+      g.addColorStop(0, C.triA); g.addColorStop(0.33, C.triA);
+      g.addColorStop(0.34, C.triB); g.addColorStop(0.66, C.triB);
+      g.addColorStop(0.67, C.triC); g.addColorStop(1, C.triC);
+      ctx.fillStyle = g;
+      ctx.fillRect(x, y, w, 4);
+    }
+    ctx.fillStyle = '#eceee9';
+    ctx.font = `700 15px ${FONT_UI}`;
+    ctx.fillText('CODEX // FRONTIER v2.3.1', x + 22, y + 29);
+
+    /* Sidebar */
+    const sw = 270;
+    ctx.fillStyle = rail;
+    ctx.fillRect(x, y + 46, sw, h - 46);
+
+    /* New chat button */
+    const bx = x + 18, by = y + 66, bw = sw - 36, bh = 40;
+    ctx.fillStyle = isLight ? '#252826' : '#eceee9';
+    if (styleMode === 'v231') {
+      chamferRectPath(bx, by, bw, bh, 8); ctx.fill();
+    } else {
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.strokeRect(bx, by, bw, bh);
+    }
+    ctx.fillStyle = isLight ? '#f4f5f2' : '#171918';
+    ctx.font = `700 15px ${FONT_ZH}`;
+    ctx.fillText('+ 新建会话', bx + 16, by + 26);
+
+    /* Project row */
+    ctx.fillStyle = muted;
+    ctx.font = `700 11px ${FONT_UI}`;
+    ctx.fillText('PROJECTS', bx, by + 68);
+    ctx.fillStyle = teal; ctx.fillRect(bx, by + 74, 24, 2);
+
+    const py = by + 88;
+    ctx.fillStyle = styleMode === 'v231' ? (isLight ? '#f4f5f2' : '#222524') : (isLight ? '#fff' : '#1e1e1e');
+    roundRectPath(bx, py, bw, 40, 3); ctx.fill();
+    if (styleMode === 'old') {
+      ctx.strokeStyle = isLight ? '#161616' : '#777'; ctx.lineWidth = 1.5; ctx.strokeRect(bx, py, bw, 40);
+    } else {
+      const pg = ctx.createLinearGradient(bx, py, bx + bw, py);
+      pg.addColorStop(0, teal); pg.addColorStop(1, yellow);
+      ctx.fillStyle = pg; ctx.fillRect(bx, py, bw * 0.45, 2.5);
+    }
+    ctx.fillStyle = yellow;
+    roundRectPath(bx + 10, py + 10, 20, 20, 2); ctx.fill();
+    ctx.fillStyle = ink;
+    ctx.font = `700 14px ${FONT_ZH}`;
+    ctx.fillText('codex-frontier-ui', bx + 40, py + 25);
+
+    /* Active yellow thread row */
+    const ty = py + 54;
+    ctx.fillStyle = yellow;
+    chamferRectPath(bx, ty, bw, 42, 8); ctx.fill();
+    ctx.fillStyle = '#171918';
+    ctx.font = `700 14px ${FONT_ZH}`;
+    ctx.fillText('四号谷地哑光基建适配', bx + 14, ty + 26);
+
+    ctx.fillStyle = muted;
+    ctx.font = `500 14px ${FONT_ZH}`;
+    ctx.fillText('按钮动效与无黑框重构', bx + 14, ty + 72);
+    ctx.fillText('Codex 26.1209 兼容检查', bx + 14, ty + 110);
+
+    /* Main chat area */
+    const mx = x + sw + 44, mw = w - sw - 88;
+    /* Giant subtle project watermark */
+    ctx.fillStyle = isLight ? 'rgba(30,33,31,0.10)' : 'rgba(236,238,233,0.09)';
+    ctx.font = `800 32px ${FONT_UI}`;
+    ctx.fillText('CODEX-FRONTIER-UI', mx, y + 96);
+
+    /* User message bubble */
+    const uby = y + 130;
+    ctx.save();
+    if (styleMode === 'v231') {
+      ctx.shadowColor = isLight ? 'rgba(20,24,21,0.08)' : 'rgba(0,0,0,0.36)';
+      ctx.shadowBlur = 22; ctx.shadowOffsetY = 8;
+    }
+    ctx.fillStyle = raised;
+    roundRectPath(mx, uby, mw * 0.72, 68, 4); ctx.fill();
+    ctx.restore();
+    if (styleMode === 'old') {
+      ctx.strokeStyle = isLight ? '#161616' : '#666'; ctx.lineWidth = 1.5; ctx.strokeRect(mx, uby, mw * 0.72, 68);
+    } else {
+      ctx.fillStyle = yellow; ctx.fillRect(mx, uby, 3.5, 68);
+    }
+    ctx.fillStyle = ink;
+    ctx.font = `600 16px ${FONT_ZH}`;
+    ctx.fillText('参考四号谷地哑光水泥风格，去掉黑描边和背景炫光', mx + 20, uby + 40);
+
+    /* Thinking rail */
+    const thy = uby + 92;
+    ctx.fillStyle = teal;
+    ctx.fillRect(mx, thy, 3, 44);
+    ctx.fillStyle = muted;
+    ctx.font = `600 14px ${FONT_MONO}`;
+    ctx.fillText('THINKING // ALIGNING VALLEY-IV MATTE TOKENS...', mx + 16, thy + 27);
+
+    /* Code block */
+    const cby = thy + 64;
+    ctx.fillStyle = isLight ? C.lightCodeBg || '#e0e3dd' : C.darkCodeBg || '#151716';
+    roundRectPath(mx, cby, mw, 118, 4); ctx.fill();
+    if (styleMode === 'v231') {
+      ctx.fillStyle = teal; ctx.fillRect(mx, cby, 68, 2.5);
+    } else {
+      ctx.strokeStyle = '#555'; ctx.lineWidth = 1.5; ctx.strokeRect(mx, cby, mw, 118);
+    }
+    ctx.fillStyle = muted;
+    ctx.font = `500 14px ${FONT_MONO}`;
+    ctx.fillText('--frontier-base: #1a1c1b;   /* Valley-IV Basalt */', mx + 20, cby + 42);
+    ctx.fillStyle = teal;
+    ctx.fillText('--frontier-cyan: #4bb8b0;   /* Mineral Teal */', mx + 20, cby + 70);
+    ctx.fillStyle = yellow;
+    ctx.fillText('--frontier-yellow: #f5e614; /* Industrial Signal */', mx + 20, cby + 98);
+
+    /* Composer at bottom */
+    const cpy = y + h - 148, cph = 118;
+    ctx.save();
+    if (styleMode === 'v231') {
+      ctx.shadowColor = isLight ? 'rgba(20,24,21,0.09)' : 'rgba(0,0,0,0.42)';
+      ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+    }
+    ctx.fillStyle = comp;
+    roundRectPath(mx, cpy, mw, cph, 4); ctx.fill();
+    ctx.restore();
+    if (styleMode === 'old') {
+      ctx.strokeStyle = isLight ? '#161616' : '#777'; ctx.lineWidth = 1.5; ctx.strokeRect(mx, cpy, mw, cph);
+    } else {
+      drawTriMicroMark(mx, cpy, 7, 3);
+      ctx.fillStyle = isLight ? C.lightInk : C.whiteLead;
+      ctx.fillRect(mx + 24, cpy, (mw - 24) * 0.65, 3);
+    }
+    ctx.fillStyle = muted;
+    ctx.font = `500 16px ${FONT_ZH}`;
+    ctx.fillText('和 Codex 一起工作', mx + 20, cpy + 42);
+
+    /* Composer bottom buttons */
+    const bby = cpy + 68;
+    ctx.fillStyle = isLight ? 'rgba(198,93,20,0.12)' : 'rgba(232,146,58,0.16)';
+    chamferRectPath(mx + 18, bby, 112, 34, 6); ctx.fill();
+    ctx.fillStyle = amber; ctx.fillRect(mx + 18, bby, 3.5, 34);
+    ctx.font = `700 14px ${FONT_ZH}`;
+    ctx.fillText('完全访问', mx + 34, bby + 22);
+
+    ctx.fillStyle = isLight ? C.lightElev : C.darkElev;
+    chamferRectPath(mx + mw - 246, bby, 146, 34, 6); ctx.fill();
+    ctx.fillStyle = ink;
+    ctx.font = `700 14px ${FONT_UI}`;
+    ctx.fillText('GPT-6.2 Sol', mx + mw - 232, bby + 22);
+    ctx.fillStyle = teal;
+    ctx.fillText('中', mx + mw - 130, bby + 22);
+
+    ctx.fillStyle = isLight ? '#252826' : '#eceee9';
+    chamferRectPath(mx + mw - 82, bby, 64, 34, 7); ctx.fill();
+    ctx.fillStyle = isLight ? '#f4f5f2' : '#171918';
+    ctx.font = `800 14px ${FONT_ZH}`;
+    ctx.fillText('发送', mx + mw - 65, bby + 22);
+
+    ctx.restore();
+  }
+
+  /* ==========================================================================
+     6 CHOREOGRAPHED PROMO SCENES
+     ========================================================================== */
+
+  /* SCENE 01: 0.0 - 4.2s — VALLEY-IV BOOT & KINETIC TITLE */
+  function renderScene1(t) {
+    drawMatteBackdrop(false, t, easeOutExpo(seg(t, 0, 1.0)));
+    drawTopTriBar(easeOutExpo(seg(t, 0.05, 0.9)), t);
+
+    /* Giant architectural hollow watermark */
+    const wmP = easeOutExpo(seg(t, 0.3, 1.5));
+    ctx.save();
+    ctx.globalAlpha = wmP * 0.09;
+    ctx.strokeStyle = C.darkInk;
+    ctx.lineWidth = 2;
+    ctx.font = `900 260px ${FONT_UI}`;
+    ctx.strokeText('VALLEY-IV', lerp(120, 60, wmP), 360);
+    ctx.restore();
+
+    /* Center kinetic lockup */
+    const p1 = easeOutExpo(seg(t, 0.4, 1.2));
+    const p2 = easeOutExpo(seg(t, 0.75, 1.5));
+    const p3 = easeOutExpo(seg(t, 1.15, 1.9));
+
+    ctx.save();
+    ctx.translate(180, 420);
+
+    /* Kicker with tri-color dots */
+    ctx.globalAlpha = p1;
+    drawTriMicroMark(0, -48 + (1 - p1) * 18, 12, 5);
+    ctx.fillStyle = C.teal;
+    ctx.font = `700 22px ${FONT_MONO}`;
+    ctx.fillText('// WINDOWS CODEX DESKTOP THEME', 48, -38 + (1 - p1) * 18);
+
+    /* Main Bold Title */
+    ctx.globalAlpha = p2;
+    ctx.fillStyle = C.darkInk;
+    ctx.font = `900 112px ${FONT_ZH}`;
+    ctx.fillText('CODEX · 前沿工控', 0, 74 + (1 - p2) * 32);
+
+    /* Sub tagline + yellow release pill */
+    ctx.globalAlpha = p3;
+    const pillY = 128 + (1 - p3) * 20;
+    ctx.fillStyle = C.yellow;
+    chamferRectPath(0, pillY, 212, 46, 10);
+    ctx.fill();
+    ctx.fillStyle = '#171918';
+    ctx.font = `800 22px ${FONT_UI}`;
+    ctx.fillText('RELEASE v2.3.1', 22, pillY + 31);
+
+    ctx.fillStyle = C.darkMuted;
+    ctx.font = `600 30px ${FONT_ZH}`;
+    ctx.fillText('四号谷地哑光水泥基建 · 无黑框实机质感', 238, pillY + 33);
+
+    /* Animated surveying ruler */
+    const rw = 960 * easeOutExpo(seg(t, 1.3, 2.3));
+    ctx.fillStyle = C.teal; ctx.fillRect(0, pillY + 76, Math.min(84, rw), 3);
+    ctx.fillStyle = C.yellow; if (rw > 84) ctx.fillRect(84, pillY + 76, Math.min(64, rw - 84), 3);
+    ctx.fillStyle = 'rgba(236,238,233,0.18)'; if (rw > 148) ctx.fillRect(148, pillY + 76, rw - 148, 2);
+    ctx.restore();
+
+    /* Bottom telemetry footer */
+    ctx.save();
+    ctx.globalAlpha = easeOutExpo(seg(t, 1.6, 2.3));
+    ctx.fillStyle = C.green;
+    ctx.beginPath(); ctx.arc(180, 968, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = C.darkMuted;
+    ctx.font = `700 18px ${FONT_MONO}`;
+    ctx.fillText('VALLEY-IV // OUTPOST ONLINE   |   MATTE CONCRETE & BASALT   |   ZERO GLARE', 200, 974);
+    ctx.restore();
+  }
+
+  /* SCENE 02: 4.2 - 8.8s — BEFORE -> AFTER 104° SHUTTER WIPE */
+  function renderScene2(t) {
+    drawMatteBackdrop(false, t);
+    drawTopTriBar(1, t);
+
+    const lt = t - 4.2;
+    const enterP = easeOutExpo(seg(lt, 0, 0.8));
+    const wipeP = easeMech(seg(lt, 1.3, 2.35));
+
+    /* Section Header */
+    ctx.save();
+    ctx.globalAlpha = enterP;
+    ctx.fillStyle = C.teal;
+    ctx.font = `700 20px ${FONT_MONO}`;
+    ctx.fillText('01 // BORDERLESS ARCHITECTURE', 140, 112);
+    ctx.fillStyle = C.darkInk;
+    ctx.font = `800 44px ${FONT_ZH}`;
+    ctx.fillText('告别生硬黑框 · 哑光块面与实体阴影', 140, 166);
+    ctx.restore();
+
+    const fx = 140, fy = 210, fw = 1640, fh = 780;
+    const splitX = lerp(fx - 120, fx + fw + 160, wipeP);
+
+    /* Draw OLD wireframe style on right side of wipe */
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(splitX, fy);
+    ctx.lineTo(fx + fw + 100, fy);
+    ctx.lineTo(fx + fw + 100, fy + fh);
+    ctx.lineTo(splitX - 170, fy + fh);
+    ctx.closePath();
+    ctx.clip();
+    drawCodexWorkspace(false, fx, fy, fw, fh, t, 'old');
+    /* Old tag */
+    ctx.fillStyle = 'rgba(20,22,21,0.88)';
+    ctx.fillRect(fx + fw - 270, fy + 66, 240, 40);
+    ctx.fillStyle = '#9fa6a0';
+    ctx.font = `700 18px ${FONT_MONO}`;
+    ctx.fillText('BEFORE // 1PX OUTLINE', fx + fw - 252, fy + 92);
+    ctx.restore();
+
+    /* Draw NEW v2.3.1 borderless Valley IV on left side of wipe */
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(fx - 100, fy);
+    ctx.lineTo(splitX, fy);
+    ctx.lineTo(splitX - 170, fy + fh);
+    ctx.lineTo(fx - 100, fy + fh);
+    ctx.closePath();
+    ctx.clip();
+    drawCodexWorkspace(false, fx, fy, fw, fh, t, 'v231');
+    /* New tag */
+    ctx.fillStyle = C.yellow;
+    chamferRectPath(fx + fw - 310, fy + 66, 280, 42, 8); ctx.fill();
+    ctx.fillStyle = '#171918';
+    ctx.font = `800 18px ${FONT_MONO}`;
+    ctx.fillText('v2.3.1 // VALLEY-IV MATTE', fx + fw - 294, fy + 93);
+    ctx.restore();
+
+    /* Diagonal shutter blade */
+    if (wipeP > 0 && wipeP < 1) {
+      drawShutterBlade(wipeP);
+    }
+  }
+
+  /* SCENE 03: 8.8 - 14.2s — COMPOSER HERO CLOSE-UP (EXACT v2.3.1 WHITE CHARGE BAR) */
+  function renderScene3(t) {
+    drawMatteBackdrop(false, t);
+    drawTopTriBar(1, t);
+
+    const lt = t - 8.8;
+    const zoom = lerp(0.96, 1.07, easeOutExpo(seg(lt, 0, 5.2)));
+    const chargeP = easeOutExpo(seg(lt, 0.55, 1.55));
+    const focusP = easeOutExpo(seg(lt, 0.9, 1.4));
+    const sendHoverP = easeOutExpo(seg(lt, 3.55, 4.1));
+    const sendPulseP = seg(lt, 4.2, 4.75);
+
+    /* Header */
+    ctx.fillStyle = C.teal;
+    ctx.font = `700 20px ${FONT_MONO}`;
+    ctx.fillText('02 // COMPOSER PRECISION & WHITE CHARGE', 140, 112);
+    ctx.fillStyle = C.darkInk;
+    ctx.font = `800 44px ${FONT_ZH}`;
+    ctx.fillText('三色微标 · 纯白充能条 · 120FPS 光标与串口遥测', 140, 166);
+
+    ctx.save();
+    ctx.translate(W / 2, H / 2 + 40);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-W / 2, -(H / 2 + 40));
+
+    const cw = 1360, ch = 264;
+    const cx = (W - cw) / 2, cy = 430;
+
+    /* Telemetry badge floating above top-right of composer */
+    const sampleText = '帮我按四号谷地哑光水泥风格重构整个终端界面';
+    const typedCount = Math.floor(clamp(seg(lt, 1.2, 3.45)) * sampleText.length);
+    const typedStr = sampleText.slice(0, typedCount);
+    const isTyping = lt > 1.2 && lt < 3.55;
+
+    const telX = cx + cw - 280, telY = cy - 42;
+    /* Tri-color serial LEDs */
+    const ledAlpha = isTyping ? (0.65 + 0.35 * Math.sin(lt * 28)) : 0.6;
+    ctx.save();
+    ctx.globalAlpha = ledAlpha;
+    ctx.fillStyle = C.triA; ctx.fillRect(telX, telY + 9, 8, 8);
+    ctx.fillStyle = C.triB; ctx.fillRect(telX + 12, telY + 9, 8, 8);
+    ctx.fillStyle = C.triC; ctx.fillRect(telX + 24, telY + 9, 8, 8);
+    ctx.restore();
+
+    ctx.fillStyle = C.darkMuted;
+    ctx.font = `700 18px ${FONT_MONO}`;
+    ctx.fillText(String(typedCount).padStart(4, '0') + ' CHR', telX + 46, telY + 19);
+
+    ctx.fillStyle = typedCount > 0 ? C.darkRaised : C.darkRaised;
+    roundRectPath(telX + 162, telY - 2, 118, 30, 3); ctx.fill();
+    ctx.fillStyle = C.darkInk;
+    ctx.font = `700 16px ${FONT_UI}`;
+    ctx.fillText(typedCount > 0 ? 'INPUT' : 'READY', telX + 196, telY + 19);
+
+    /* Main Composer Surface */
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.48)';
+    ctx.shadowBlur = 36; ctx.shadowOffsetY = 14;
+    ctx.fillStyle = C.darkComp;
+    roundRectPath(cx, cy, cw, ch, 6);
+    ctx.fill();
+    ctx.restore();
+
+    /* Focus crisp white ring */
+    if (focusP > 0) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(242,244,240,${(0.48 * focusP).toFixed(3)})`;
+      ctx.lineWidth = 2.5;
+      roundRectPath(cx, cy, cw, ch, 6);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* Top edge: 18px tri-color mark + PURE WHITE CHARGING BAR */
+    drawTriMicroMark(cx, cy, 12, 5);
+    const barStart = cx + 42;
+    const barMax = cw - 42;
+    const curW = lerp(140, barMax, chargeP);
+    const barGrad = ctx.createLinearGradient(barStart, cy, barStart + barMax, cy);
+    barGrad.addColorStop(0, C.whiteLead);
+    barGrad.addColorStop(0.18, C.whiteLead);
+    barGrad.addColorStop(1, 'rgba(242,244,240,0.78)');
+    ctx.fillStyle = barGrad;
+    ctx.fillRect(barStart, cy, curW, 5);
+
+    /* Typed text + 120fps smooth industrial cursor */
+    ctx.fillStyle = typedCount ? C.darkInk : C.darkMuted;
+    ctx.font = `500 32px ${FONT_ZH}`;
+    const displayTxt = typedCount ? typedStr : '和 Codex 一起工作';
+    ctx.fillText(displayTxt, cx + 38, cy + 88);
+    const tw = typedCount ? ctx.measureText(typedStr).width : 0;
+    const caretX = cx + 38 + tw + 4;
+    ctx.fillStyle = C.yellow;
+    ctx.fillRect(caretX, cy + 56, 3.5, 40);
+
+    /* Bottom controls bar */
+    const by = cy + ch - 84;
+    /* + button */
+    ctx.fillStyle = C.darkMuted;
+    ctx.font = `400 36px ${FONT_UI}`;
+    ctx.fillText('+', cx + 38, by + 42);
+
+    /* Rust-amber Full Access button */
+    const px = cx + 96, pw = 186, ph = 56;
+    ctx.fillStyle = 'rgba(232,146,58,0.16)';
+    chamferRectPath(px, by, pw, ph, 10); ctx.fill();
+    ctx.fillStyle = C.amber; ctx.fillRect(px, by, 6, ph);
+    ctx.font = `700 26px ${FONT_ZH}`;
+    ctx.fillText('完全访问', px + 34, by + 37);
+
+    /* Model trigger: GPT-6.2 Sol 中 (mineral teal) */
+    const mx = cx + cw - 454, mw = 258;
+    ctx.fillStyle = C.darkElev;
+    chamferRectPath(mx, by, mw, ph, 10); ctx.fill();
+    ctx.fillStyle = C.darkInk;
+    ctx.font = `700 26px ${FONT_UI}`;
+    ctx.fillText('GPT-6.2 Sol', mx + 26, by + 37);
+    ctx.fillStyle = C.teal;
+    ctx.font = `800 26px ${FONT_ZH}`;
+    ctx.fillText('中', mx + 196, by + 37);
+
+    /* Send primary chamfer button with GPU yellow wipe + pulse */
+    const sx = cx + cw - 116, sw = 76;
+    ctx.save();
+    chamferRectPath(sx, by, sw, ph, 11);
+    ctx.clip();
+    ctx.fillStyle = '#eceee9';
+    ctx.fillRect(sx, by, sw, ph);
+    /* Yellow wipe from left */
+    ctx.fillStyle = C.yellow;
+    ctx.fillRect(sx - sw + sw * sendHoverP, by, sw, ph);
+    ctx.restore();
+
+    ctx.fillStyle = '#171918';
+    ctx.font = `900 26px ${FONT_UI}`;
+    ctx.fillText('▸', sx + 30 + sendHoverP * 4, by + 38);
+
+    /* Shockwave ring on click */
+    if (sendPulseP > 0 && sendPulseP < 1) {
+      const ep = easeOutExpo(sendPulseP);
+      ctx.save();
+      ctx.strokeStyle = `rgba(245,230,20,${(1 - ep).toFixed(3)})`;
+      ctx.lineWidth = 3;
+      const pad = ep * 22;
+      ctx.strokeRect(sx - pad, by - pad, sw + pad * 2, ph + pad * 2);
+      ctx.restore();
+    }
+
+    /* Callout annotations */
+    const callP = easeOutExpo(seg(lt, 1.7, 2.5));
+    ctx.save();
+    ctx.globalAlpha = callP;
+    ctx.strokeStyle = 'rgba(236,238,233,0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(cx + 340, cy - 8); ctx.lineTo(cx + 340, cy - 58); ctx.stroke();
+    ctx.fillStyle = C.whiteLead;
+    ctx.font = `700 18px ${FONT_MONO}`;
+    ctx.fillText('PURE WHITE CHARGE BAR + FOCUS RING', cx + 354, cy - 42);
+
+    ctx.beginPath(); ctx.moveTo(px + 90, by + ph + 10); ctx.lineTo(px + 90, by + ph + 62); ctx.stroke();
+    ctx.fillStyle = C.amber;
+    ctx.fillText('RUST AMBER // PERMISSIONS', px + 104, by + ph + 54);
+
+    ctx.beginPath(); ctx.moveTo(mx + 206, by + ph + 10); ctx.lineTo(mx + 206, by + ph + 62); ctx.stroke();
+    ctx.fillStyle = C.teal;
+    ctx.fillText('MINERAL TEAL // EFFORT LEVEL', mx + 220, by + ph + 54);
+    ctx.restore();
+
+    ctx.restore();
+  }
+
+  /* SCENE 04: 14.2 - 18.6s — 5-TIER VALLEY-IV PALETTE + LIGHT/DARK SHUTTER */
+  function renderScene4(t) {
+    const lt = t - 14.2;
+    const shutterP = seg(lt, 2.0, 2.85);
+    const isLight = shutterP > 0.48;
+
+    drawMatteBackdrop(isLight, t);
+    drawTopTriBar(1, t);
+
+    const ink = isLight ? C.lightInk : C.darkInk;
+    const muted = isLight ? C.lightMuted : C.darkMuted;
+
+    ctx.fillStyle = isLight ? C.tealLight : C.teal;
+    ctx.font = `700 20px ${FONT_MONO}`;
+    ctx.fillText(isLight ? '03 // DRY CONCRETE LIGHT MODE' : '03 // VALLEY-IV 5-TIER PALETTE', 140, 112);
+    ctx.fillStyle = ink;
+    ctx.font = `800 44px ${FONT_ZH}`;
+    ctx.fillText(isLight ? '浅色干浇水泥同步 · 炭墨充能条零炫光' : '告别单调黄黑 · 终末地五阶实拍重工漆色阶', 140, 166);
+
+    if (!isLight) {
+      const swatches = [
+        { hex: '#F5E614', name: '工程警示黄', role: '核心焦点 / 主确认 / 选中态', fg: '#171918' },
+        { hex: '#4BB8B0', name: '氧化矿青', role: '思考流光 / 推理强度 / 代码顶标', fg: '#171918' },
+        { hex: '#E8923A', name: '工业锈橙', role: '完全访问权限 / 低额度预警', fg: '#171918' },
+        { hex: '#46C48A', name: '荒野苔绿', role: 'Diff 新增行 / 在线状态 / 健康额度', fg: '#171918' },
+        { hex: '#E86254', name: '警示朱红', role: '危险删除操作 / Diff 删除行', fg: '#ffffff' }
+      ];
+      const sw = 304, gap = 30, startX = 140, topY = 250, sh = 650;
+      swatches.forEach((s, i) => {
+        const p = easeOutExpo(seg(lt, i * 0.14, 0.7 + i * 0.14));
+        const x = startX + i * (sw + gap);
+        const y = topY + (1 - p) * 90;
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.shadowColor = 'rgba(0,0,0,0.38)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
+        ctx.fillStyle = C.darkRaised;
+        roundRectPath(x, y, sw, sh, 4); ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.fillStyle = s.hex;
+        chamferRectPath(x + 18, y + 18, sw - 36, 360, 14); ctx.fill();
+        ctx.fillStyle = s.fg;
+        ctx.font = `800 28px ${FONT_MONO}`;
+        ctx.fillText(s.hex, x + 36, y + 348);
+
+        ctx.fillStyle = C.darkInk;
+        ctx.font = `800 30px ${FONT_ZH}`;
+        ctx.fillText(s.name, x + 22, y + 444);
+
+        ctx.fillStyle = C.darkMuted;
+        ctx.font = `500 18px ${FONT_ZH}`;
+        ctx.fillText(s.role, x + 22, y + 488);
+
+        ctx.fillStyle = 'rgba(236,238,233,0.16)';
+        ctx.font = `800 54px ${FONT_UI}`;
+        ctx.fillText('0' + (i + 1), x + 22, y + sh - 32);
+        ctx.restore();
+      });
+    } else {
+      /* Light Valley-IV Dry Concrete Full Preview */
+      drawCodexWorkspace(true, 140, 210, 1640, 780, t, 'v231');
+    }
+
+    drawShutterBlade(shutterP);
+  }
+
+  /* SCENE 05: 18.6 - 22.6s — THINKING RAIL, DIFF & 3-STAGE MISSION TOAST */
+  function renderScene5(t) {
+    drawMatteBackdrop(false, t);
+    drawTopTriBar(1, t);
+
+    const lt = t - 18.6;
+    ctx.fillStyle = C.teal;
+    ctx.font = `700 20px ${FONT_MONO}`;
+    ctx.fillText('04 // LIVE TELEMETRY, DIFF & MISSION TOAST', 140, 112);
+    ctx.fillStyle = C.darkInk;
+    ctx.font = `800 44px ${FONT_ZH}`;
+    ctx.fillText('思考脉冲流光 · 变更标尺 · 三色任务横幅', 140, 166);
+
+    /* Card 1: Thinking Rail */
+    const p1 = easeOutExpo(seg(lt, 0.05, 0.7));
+    ctx.save();
+    ctx.globalAlpha = p1;
+    const c1x = 140, c1y = 240 + (1 - p1) * 40, c1w = 780, c1h = 540;
+    ctx.fillStyle = C.darkRaised;
+    roundRectPath(c1x, c1y, c1w, c1h, 4); ctx.fill();
+    ctx.fillStyle = C.darkMuted;
+    ctx.font = `700 16px ${FONT_MONO}`;
+    ctx.fillText('THINKING // ACTIVITY RAIL', c1x + 32, c1y + 46);
+
+    /* Vertical dashed rail + flowing teal->yellow pulse */
+    const rx = c1x + 36, ry = c1y + 84, rh = 380;
+    ctx.strokeStyle = 'rgba(236,238,233,0.18)';
+    ctx.setLineDash([6, 6]); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx, ry + rh); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const pulseY = ry + ((lt * 260) % (rh - 90));
+    const pg = ctx.createLinearGradient(rx, pulseY, rx, pulseY + 90);
+    pg.addColorStop(0, 'rgba(75,184,176,0)');
+    pg.addColorStop(0.45, C.teal);
+    pg.addColorStop(0.85, C.yellow);
+    pg.addColorStop(1, 'rgba(245,230,20,0)');
+    ctx.fillStyle = pg;
+    ctx.fillRect(rx - 2, pulseY, 5, 90);
+
+    const logs = [
+      'READ   theme/frontier-v1.7.css (2969 lines)',
+      'PATCH  valley-iv matte concrete tokens',
+      'BUILD  Frontier-Codex-Setup.exe (1.03 MB)',
+      'TEST   --self-test PASS (v2.3.1)',
+      'PROBE  OpenAI.Codex 26.1209.2770.0 -> EXIT=0'
+    ];
+    logs.forEach((line, idx) => {
+      const lp = easeOutExpo(seg(lt, 0.3 + idx * 0.25, 0.8 + idx * 0.25));
+      ctx.globalAlpha = p1 * lp;
+      ctx.fillStyle = idx === 4 ? C.green : C.darkInk;
+      ctx.font = `600 20px ${FONT_MONO}`;
+      ctx.fillText(line, rx + 28, ry + 36 + idx * 72);
+    });
+    ctx.restore();
+
+    /* Card 2: Diff View */
+    const p2 = easeOutExpo(seg(lt, 0.25, 0.9));
+    ctx.save();
+    ctx.globalAlpha = p2;
+    const c2x = 960, c2y = 240 + (1 - p2) * 40, c2w = 820, c2h = 540;
+    ctx.fillStyle = C.darkRaised;
+    roundRectPath(c2x, c2y, c2w, c2h, 4); ctx.fill();
+    /* Diff header with mineral teal anchor */
+    ctx.fillStyle = C.darkRail;
+    ctx.fillRect(c2x, c2y, c2w, 56);
+    ctx.fillStyle = C.teal; ctx.fillRect(c2x, c2y, 5, 56);
+    ctx.fillStyle = C.darkInk;
+    ctx.font = `700 18px ${FONT_MONO}`;
+    ctx.fillText('theme/frontier-v1.7.css   +156  -158', c2x + 24, c2y + 34);
+
+    /* Deleted lines */
+    const dy = c2y + 92;
+    ctx.fillStyle = 'rgba(232,98,84,0.12)';
+    ctx.fillRect(c2x + 24, dy, c2w - 48, 86);
+    ctx.fillStyle = C.red; ctx.fillRect(c2x + 24, dy, 4, 86);
+    ctx.font = `500 19px ${FONT_MONO}`;
+    ctx.fillText('-  border: 1px solid #161616;', c2x + 44, dy + 34);
+    ctx.fillText('-  background: radial-gradient(...glare);', c2x + 44, dy + 68);
+
+    /* Added lines */
+    const ay = dy + 112;
+    ctx.fillStyle = 'rgba(70,196,138,0.12)';
+    ctx.fillRect(c2x + 24, ay, c2w - 48, 124);
+    ctx.fillStyle = C.green; ctx.fillRect(c2x + 24, ay, 4, 124);
+    ctx.fillText('+  border: none;', c2x + 44, ay + 36);
+    ctx.fillText('+  --frontier-charge-lead: #f2f4f0;', c2x + 44, ay + 72);
+    ctx.fillText('+  --frontier-ambient: none; /* Valley-IV */', c2x + 44, ay + 108);
+    ctx.restore();
+
+    /* Bottom-left 3-stage Mission Toast */
+    const tp = easeOutExpo(seg(lt, 1.5, 2.05));
+    const cd = clamp(1 - seg(lt, 2.05, 3.85));
+    if (tp > 0) {
+      ctx.save();
+      const tx = 140, ty = 856, tw = 460 * tp, th = 78;
+      ctx.beginPath(); ctx.rect(tx, ty, tw, th); ctx.clip();
+      ctx.fillStyle = 'rgba(24,27,26,0.95)';
+      roundRectPath(tx, ty, 460, th, 3); ctx.fill();
+      /* Tri-color + yellow left flag */
+      ctx.fillStyle = C.triA; ctx.fillRect(tx, ty, 8, 10);
+      ctx.fillStyle = C.triB; ctx.fillRect(tx, ty + 10, 8, 10);
+      ctx.fillStyle = C.triC; ctx.fillRect(tx, ty + 20, 8, 10);
+      ctx.fillStyle = C.yellow; ctx.fillRect(tx, ty + 32, 8, th - 32);
+
+      ctx.fillStyle = C.darkInk;
+      ctx.font = `800 24px ${FONT_ZH}`;
+      ctx.fillText('回复完成', tx + 32, ty + 46);
+      ctx.fillStyle = C.darkMuted;
+      ctx.font = `700 18px ${FONT_MONO}`;
+      ctx.fillText('PROTOCOL // 8.4S', tx + 168, ty + 45);
+
+      /* Countdown hairline */
+      ctx.fillStyle = C.yellow;
+      ctx.fillRect(tx + 8, ty + th - 4, (460 - 8) * cd, 4);
+      ctx.restore();
+    }
+  }
+
+  /* SCENE 06: 22.6 - 26.5s — FINALE END CARD */
+  function renderScene6(t) {
+    drawMatteBackdrop(false, t);
+    drawTopTriBar(1, t);
+
+    const lt = t - 22.6;
+    const p1 = easeOutExpo(seg(lt, 0.08, 0.9));
+    const p2 = easeOutExpo(seg(lt, 0.45, 1.25));
+    const p3 = easeOutExpo(seg(lt, 0.85, 1.65));
+
+    /* Giant hollow 2.3.1 watermark */
+    ctx.save();
+    ctx.globalAlpha = p1 * 0.085;
+    ctx.strokeStyle = C.darkInk;
+    ctx.lineWidth = 2.5;
+    ctx.font = `900 340px ${FONT_UI}`;
+    ctx.strokeText('2.3.1', 980, 740);
+    ctx.restore();
+
+    ctx.save();
+    ctx.textAlign = 'center';
+
+    ctx.globalAlpha = p1;
+    drawTriMicroMark(W / 2 - 27, 326, 18, 6);
+    ctx.fillStyle = C.darkInk;
+    ctx.font = `900 108px ${FONT_ZH}`;
+    ctx.fillText('CODEX · 前沿工控', W / 2, 466 + (1 - p1) * 28);
+
+    ctx.globalAlpha = p2;
+    ctx.fillStyle = C.darkMuted;
+    ctx.font = `700 24px ${FONT_UI}`;
+    ctx.fillText('VALLEY-IV MATTE INDUSTRIAL UI FOR WINDOWS CODEX', W / 2, 526 + (1 - p2) * 18);
+
+    /* 3 crisp feature badges */
+    ctx.globalAlpha = p3;
+    const tags = ['无篡改原程序', '深浅双模无炫光', '一键静默安装'];
+    const bw = 228, gap = 24, totalW = bw * 3 + gap * 2;
+    const startX = (W - totalW) / 2, by = 594;
+    tags.forEach((tg, i) => {
+      const bx = startX + i * (bw + gap);
+      ctx.fillStyle = i === 1 ? C.yellow : C.darkRaised;
+      chamferRectPath(bx, by, bw, 52, 10); ctx.fill();
+      ctx.fillStyle = i === 1 ? '#171918' : C.darkInk;
+      ctx.font = `800 20px ${FONT_ZH}`;
+      ctx.fillText(tg, bx + bw / 2, by + 33);
+    });
+
+    /* GitHub link bar */
+    ctx.fillStyle = C.teal;
+    ctx.font = `700 22px ${FONT_MONO}`;
+    ctx.fillText('GITHUB.COM / Adsadfaf / codex-frontier-ui', W / 2, 738);
+    ctx.restore();
+
+    /* Bottom-left Valley-IV Outpost standby footer */
+    ctx.save();
+    ctx.globalAlpha = p2;
+    ctx.fillStyle = 'rgba(236,238,233,0.14)';
+    ctx.font = `800 32px ${FONT_UI}`;
+    ctx.fillText('VALLEY-IV // OUTPOST', 120, 934);
+    ctx.fillStyle = C.teal; ctx.fillRect(120, 948, 36, 3);
+    ctx.fillStyle = C.yellow; ctx.fillRect(156, 948, 28, 3);
+    ctx.fillStyle = C.green;
+    ctx.beginPath(); ctx.arc(126, 976, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = C.darkMuted;
+    ctx.font = `700 16px ${FONT_MONO}`;
+    ctx.fillText('RELEASE v2.3.1  │  SYNCED TO GITHUB MAIN  │  PROTOCOL STANDBY', 142, 982);
+    ctx.restore();
+  }
+
+  /* ==========================================================================
+     MAIN LOOP & PLAYBACK / VIDEO RECORDER CONTROLLER
+     ========================================================================== */
+  const sceneMeta = [
+    [0,    'SCENE 01 // BOOT & VALLEY-IV CALIBRATION'],
+    [4.2,  'SCENE 02 // BORDERLESS SHUTTER COMPARISON'],
+    [8.8,  'SCENE 03 // COMPOSER WHITE CHARGE & TELEMETRY'],
+    [14.2, 'SCENE 04 // 5-TIER PALETTE & LIGHT CONCRETE SHUTTER'],
+    [18.6, 'SCENE 05 // THINKING RAIL, DIFF & MISSION TOAST'],
+    [22.6, 'SCENE 06 // FINALE END CARD']
+  ];
+
+  let playing = true;
+  let playhead = 0;
+  let lastTs = performance.now();
+  let recording = false;
+  let mediaRecorder = null;
+  let recordedChunks = [];
+
+  function renderAt(t) {
+    if (t < 4.2) renderScene1(t);
+    else if (t < 8.8) renderScene2(t);
+    else if (t < 14.2) renderScene3(t);
+    else if (t < 18.6) renderScene4(t);
+    else if (t < 22.6) renderScene5(t);
+    else renderScene6(t);
+
+    /* Subtle scene cross-flash on hard cuts */
+    [4.2, 8.8, 14.2, 18.6, 22.6].forEach((cut) => {
+      const dt = t - cut;
+      if (dt >= 0 && dt < 0.16) {
+        ctx.fillStyle = `rgba(245,230,20,${((1 - dt / 0.16) * 0.14).toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+      }
+    });
+
+    /* UI sync */
+    timeReadout.textContent = `${t.toFixed(1).padStart(4, '0')}s / ${DURATION.toFixed(1)}s`;
+    scrub.value = Math.round(t * 1000);
+    let activeIdx = 0;
+    for (let i = 0; i < sceneMeta.length; i++) {
+      if (t >= sceneMeta[i][0]) activeIdx = i;
+    }
+    sceneCaption.textContent = sceneMeta[activeIdx][1];
+    sceneButtons.forEach((b, i) => b.classList.toggle('active', i === activeIdx));
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    if (playing) {
+      playhead += dt;
+      driveAudio(playhead);
+      if (playhead >= DURATION) {
+        if (recording) {
+          stopRecording();
+          playhead = DURATION;
+          playing = false;
+          btnPlay.textContent = '▶ 播放';
+        } else {
+          playhead = 0;
+          lastBeatIdx = -1;
+          triggeredCues.clear();
+        }
+      }
+    }
+    renderAt(playhead);
+    requestAnimationFrame(loop);
+  }
+
+  window.togglePlay = () => {
+    playing = !playing;
+    btnPlay.textContent = playing ? '❚❚ 暂停' : '▶ 播放';
+    if (playing && playhead >= DURATION) {
+      playhead = 0; lastBeatIdx = -1; triggeredCues.clear();
+    }
+    lastTs = performance.now();
+  };
+
+  window.replay = () => {
+    playhead = 0;
+    lastBeatIdx = -1;
+    triggeredCues.clear();
+    playing = true;
+    btnPlay.textContent = '❚❚ 暂停';
+    lastTs = performance.now();
+  };
+
+  window.jumpTo = (sec) => {
+    playhead = sec;
+    lastBeatIdx = -1;
+    triggeredCues.clear();
+    renderAt(playhead);
+  };
+
+  window.toggleAudio = () => {
+    audioEnabled = !audioEnabled;
+    if (audioEnabled) {
+      initAudio();
+      btnMute.textContent = '🔊 配乐已开启';
+      btnMute.style.background = 'rgba(70,196,138,0.22)';
+      btnMute.style.color = '#46c48a';
+      playConfirmChime();
+    } else {
+      btnMute.textContent = '🔇 配乐已静音';
+      btnMute.style.background = '';
+      btnMute.style.color = '';
+    }
+  };
+
+  scrub.addEventListener('input', () => {
+    playhead = Number(scrub.value) / 1000;
+    lastBeatIdx = -1;
+    triggeredCues.clear();
+    renderAt(playhead);
+  });
+
+  /* 1080p 60fps WebM Video Exporter */
+  function stopRecording() {
+    if (!recording || !mediaRecorder) return;
+    recording = false;
+    recPill.classList.remove('on');
+    btnExport.textContent = '⬇ 一键录制导出 1080P (.webm)';
+    btnExport.disabled = false;
+    if (mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+  }
+
+  window.exportVideo = () => {
+    if (recording) return;
+    if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+      alert('当前环境不支持浏览器直录导出，请用 Chrome / Edge 打开本地副本 docs/promo-v2.3.1.html 进行一键导出。');
+      return;
+    }
+    initAudio();
+    const videoStream = canvas.captureStream(60);
+    const tracks = [...videoStream.getVideoTracks()];
+    if (audioEnabled && audioDest) {
+      tracks.push(...audioDest.stream.getAudioTracks());
+    }
+    const mixed = new MediaStream(tracks);
+    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+      ? 'video/webm;codecs=vp9,opus'
+      : 'video/webm';
+
+    recordedChunks = [];
+    mediaRecorder = new MediaRecorder(mixed, { mimeType: mime, videoBitsPerSecond: 8000000 });
+    mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordedChunks.push(e.data); };
+    mediaRecorder.onstop = () => {
+      const blob = new Blob(recordedChunks, { type: 'video/webm' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Codex-Frontier-UI-v2.3.1-Promo-1080p.webm';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    };
+
+    recording = true;
+    recPill.classList.add('on');
+    recText.textContent = 'REC 1080P 60FPS... (26.5s 后自动下载)';
+    btnExport.textContent = '● 正在录制完整宣传片...';
+    btnExport.disabled = true;
+
+    playhead = 0;
+    lastBeatIdx = -1;
+    triggeredCues.clear();
+    playing = true;
+    btnPlay.textContent = '❚❚ 暂停';
+    lastTs = performance.now();
+    mediaRecorder.start(250);
+  };
+
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
