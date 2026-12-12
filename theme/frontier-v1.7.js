@@ -6,7 +6,7 @@ function applyFrontier() {
   style.id = 'frontier-codex-theme';
   style.textContent = FRONTIER_STYLES;
   root.append(style);
-  root.setAttribute('data-frontier', '2.4.0');
+  root.setAttribute('data-frontier', '2.5.0');
 
   const activeAttribute = 'data-app-action-sidebar-thread-active';
   const pageSelector = '[data-app-shell-main-surface]:not([data-app-shell-active-page="false"], [data-app-shell-active-page="false"] *)';
@@ -989,53 +989,97 @@ function applyFrontier() {
   document.addEventListener('click', handleCollapseTrigger, true);
   document.addEventListener('keydown', handleCollapseTrigger, true);
 
-  /* 按钮实机硬边矩形外扩脉冲（复制/发送/主按钮确认，绝不与按钮伪元素或切角冲突） */
+  /* 终末地实机按压特效：四角光学准星向内咬合 + 高速斜向扫光锋线 + 1px 细脉冲框（纯 GPU 零重绘） */
   let lastCopyToastAt = 0;
-  function flashButton(btn) {
+  let lastPressAt = 0;
+  function flashButton(btn, tier) {
     if (motionOff() || !btn || !document.body) return;
     const r = btn.getBoundingClientRect();
-    if (r.width <= 0 || r.height <= 0) return;
-    const pulse = document.createElement('div');
-    pulse.className = 'frontier-click-pulse';
-    pulse.setAttribute('aria-hidden', 'true');
-    pulse.style.left = r.left + 'px';
-    pulse.style.top = r.top + 'px';
-    pulse.style.width = r.width + 'px';
-    pulse.style.height = r.height + 'px';
-    document.body.append(pulse);
-    const sx = ((r.width + 10) / r.width).toFixed(3);
-    const sy = ((r.height + 10) / r.height).toFixed(3);
-    const anim = pulse.animate(
+    if (r.width < 12 || r.height < 12 || r.width > 520 || r.height > 120) return;
+    const isPrimary = tier === 'primary';
+
+    // 1. 四角光学定位准星：从按钮外围高速向内收束锁紧到四角再干脆消隐
+    const ret = document.createElement('div');
+    ret.className = 'frontier-click-reticle';
+    ret.setAttribute('aria-hidden', 'true');
+    const pad = isPrimary ? 4 : 3;
+    ret.style.left = (r.left - pad) + 'px';
+    ret.style.top = (r.top - pad) + 'px';
+    ret.style.width = (r.width + pad * 2) + 'px';
+    ret.style.height = (r.height + pad * 2) + 'px';
+    document.body.append(ret);
+    const rx0 = ((r.width + pad * 2 + (isPrimary ? 14 : 9)) / (r.width + pad * 2)).toFixed(3);
+    const ry0 = ((r.height + pad * 2 + (isPrimary ? 12 : 8)) / (r.height + pad * 2)).toFixed(3);
+    const retAnim = ret.animate(
       [
-        { transform: 'scale(1, 1)', opacity: 0.9 },
-        { transform: `scale(${sx}, ${sy})`, opacity: 0 }
+        { transform: `scale(${rx0}, ${ry0})`, opacity: 0.95 },
+        { transform: 'scale(1, 1)', opacity: 0.92, offset: 0.52 },
+        { transform: 'scale(1, 1)', opacity: 0 }
       ],
-      { duration: 260, easing: 'cubic-bezier(.16, 1, .3, 1)' }
+      { duration: isPrimary ? 210 : 165, easing: 'cubic-bezier(.16, 1, .3, 1)' }
     );
-    anim.finished.then(
-      () => pulse.remove(),
-      () => pulse.remove()
-    );
+    retAnim.finished.then(() => ret.remove(), () => ret.remove());
+
+    // 2. 高速斜向光学扫光锋线（仅主按钮/确认/大控件，干脆掠过表面）
+    if (isPrimary || r.width >= 68) {
+      const sheen = document.createElement('div');
+      sheen.className = 'frontier-click-sheen';
+      sheen.setAttribute('aria-hidden', 'true');
+      sheen.style.left = r.left + 'px';
+      sheen.style.top = r.top + 'px';
+      sheen.style.width = r.width + 'px';
+      sheen.style.height = r.height + 'px';
+      document.body.append(sheen);
+      setTimeout(() => sheen.remove(), 210);
+    }
+
+    // 3. 主确认键附带 1px 外扩硬脉冲细框
+    if (isPrimary) {
+      const pulse = document.createElement('div');
+      pulse.className = 'frontier-click-pulse';
+      pulse.setAttribute('aria-hidden', 'true');
+      pulse.style.left = r.left + 'px';
+      pulse.style.top = r.top + 'px';
+      pulse.style.width = r.width + 'px';
+      pulse.style.height = r.height + 'px';
+      document.body.append(pulse);
+      const sx = ((r.width + 10) / r.width).toFixed(3);
+      const sy = ((r.height + 10) / r.height).toFixed(3);
+      const anim = pulse.animate(
+        [
+          { transform: 'scale(1, 1)', opacity: 0.82 },
+          { transform: `scale(${sx}, ${sy})`, opacity: 0 }
+        ],
+        { duration: 220, easing: 'cubic-bezier(.16, 1, .3, 1)' }
+      );
+      anim.finished.then(() => pulse.remove(), () => pulse.remove());
+    }
   }
   document.addEventListener(
     'click',
     (ev) => {
-      const btn = ev.target?.closest?.('button');
-      if (!btn || btn.disabled) return;
+      const btn = ev.target?.closest?.('button, [role="tab"], [role="switch"]');
+      if (!btn || btn.disabled || btn.getAttribute('aria-disabled') === 'true') return;
+      const now = Date.now();
       const label = btn.getAttribute('aria-label') || btn.textContent || '';
       if (
         btn.classList.contains('bg-composer-primary') ||
         btn.classList.contains('bg-button-primary') ||
-        btn.getAttribute('data-variant') === 'primary'
+        btn.getAttribute('data-variant') === 'primary' ||
+        (btn.getAttribute('data-variant') === 'solid' && btn.getAttribute('data-color') === 'primary')
       ) {
-        flashButton(btn);
+        lastPressAt = now;
+        flashButton(btn, 'primary');
       } else if (/copy|复制/i.test(label) && btn.closest('[data-app-shell-main-surface]')) {
-        flashButton(btn);
-        const now = Date.now();
+        lastPressAt = now;
+        flashButton(btn, 'primary');
         if (now - lastCopyToastAt > 900) {
           lastCopyToastAt = now;
           showToast('已复制', 'CLIPBOARD');
         }
+      } else if (now - lastPressAt > 70) {
+        lastPressAt = now;
+        flashButton(btn, 'subtle');
       }
     },
     true
@@ -1449,6 +1493,8 @@ function applyFrontier() {
     ownIds.has(n.id) ||
     n === cue ||
     Boolean(n.classList?.contains('frontier-click-pulse')) ||
+    Boolean(n.classList?.contains('frontier-click-reticle')) ||
+    Boolean(n.classList?.contains('frontier-click-sheen')) ||
     Boolean(n.classList?.contains('frontier-collapse-ghost'));
 
   const domObserver = new MutationObserver((records) => {

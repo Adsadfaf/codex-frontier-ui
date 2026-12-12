@@ -25,8 +25,8 @@ if ($LASTEXITCODE -ne 0) { throw "csc compilation failed" }
 Copy-Item (Join-Path $root "build\Saira-OFL.txt") (Join-Path $distDir "Saira-OFL.txt") -Force
 Copy-Item (Join-Path $root "使用说明.md") (Join-Path $distDir "使用说明.md") -Force
 
-Write-Host "[3/3] Packaging Codex-前沿工控-v2.4.0.zip..."
-$zipPath = Join-Path $root "Codex-前沿工控-v2.4.0.zip"
+Write-Host "[3/3] Packaging Codex-前沿工控-v2.5.0.zip..."
+$zipPath = Join-Path $root "Codex-前沿工控-v2.5.0.zip"
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [System.IO.Compression.ZipFile]::CreateFromDirectory($distDir, $zipPath)
